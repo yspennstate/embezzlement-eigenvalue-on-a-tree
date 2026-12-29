@@ -1,0 +1,32 @@
+walk T(c) = 1/c^2, L = 40: Lam 7.774661e-03  2 L^2 Lam / S^2 = 9.1946
+walk T(c) = 1/c^2, L = 160: Lam 6.081016e-04  2 L^2 Lam / S^2 = 11.5067
+walk T(c) = 1/c^2, L = 640: Lam 4.051028e-05  2 L^2 Lam / S^2 = 12.2647
+walk T(c) = 1/c^2, L = 1280: Lam 1.023591e-05  2 L^2 Lam / S^2 = 12.3959
+exact mu [0.5, 0.5] n 2 iteration 0.8535533906 best of 1 trees 0.8535533906 difference 2.2e-16
+exact mu [0.5, 0.5] n 3 iteration 0.8772346589 best of 2 trees 0.8772346589 difference 3.3e-16
+exact mu [0.5, 0.5] n 4 iteration 0.9056456822 best of 5 trees 0.9056456822 difference -4.4e-16
+exact mu [0.5, 0.5] n 5 iteration 0.9111867626 best of 14 trees 0.9111867626 difference 4.4e-16
+exact mu [0.5, 0.5] n 6 iteration 0.9190340307 best of 42 trees 0.9190340307 difference 2.1e-15
+exact mu [0.5, 0.5] n 7 iteration 0.9244933787 best of 132 trees 0.9244933787 difference 1.7e-15
+exact mu [0.7, 0.3] n 2 iteration 0.9183300133 best of 1 trees 0.9183300133 difference 0.0e+00
+exact mu [0.7, 0.3] n 3 iteration 0.9366800356 best of 2 trees 0.9366800356 difference 1.1e-16
+exact mu [0.7, 0.3] n 4 iteration 0.9465590668 best of 5 trees 0.9465590668 difference -4.4e-16
+exact mu [0.7, 0.3] n 5 iteration 0.9526882222 best of 14 trees 0.9526882222 difference -7.8e-16
+exact mu [0.7, 0.3] n 6 iteration 0.9564256539 best of 42 trees 0.9564256539 difference -4.4e-16
+exact mu [0.7, 0.3] n 7 iteration 0.9591869233 best of 132 trees 0.9591869233 difference 1.3e-15
+exact mu [0.9, 0.1] n 2 iteration 0.9743416490 best of 1 trees 0.9743416490 difference -1.1e-16
+exact mu [0.9, 0.1] n 3 iteration 0.9818950195 best of 2 trees 0.9818950195 difference -1.1e-16
+exact mu [0.9, 0.1] n 4 iteration 0.9850382923 best of 5 trees 0.9850382923 difference -7.8e-16
+exact mu [0.9, 0.1] n 5 iteration 0.9865391584 best of 14 trees 0.9865391584 difference 8.9e-16
+exact mu [0.9, 0.1] n 6 iteration 0.9879044255 best of 42 trees 0.9879044255 difference 2.2e-16
+exact mu [0.9, 0.1] n 7 iteration 0.9887084053 best of 132 trees 0.9887084053 difference -1.0e-15
+exact mu [0.5, 0.3, 0.2] n 2 iteration 0.8007669861 best of 2 trees 0.8007669861 difference 0.0e+00
+exact mu [0.5, 0.3, 0.2] n 3 iteration 0.8535533906 best of 7 trees 0.8535533906 difference 0.0e+00
+exact mu [0.5, 0.3, 0.2] n 4 iteration 0.8682456797 best of 30 trees 0.8682456797 difference 6.7e-16
+exact mu [0.5, 0.3, 0.2] n 5 iteration 0.8790886374 best of 143 trees 0.8790886374 difference 1.1e-16
+exact mu [0.5, 0.3, 0.2] n 6 iteration 0.8873785489 best of 728 trees 0.8873785489 difference 2.2e-16
+exact mu [0.6, 0.3, 0.1] n 2 iteration 0.8616399836 best of 2 trees 0.8616399836 difference 2.2e-16
+exact mu [0.6, 0.3, 0.1] n 3 iteration 0.8872983346 best of 7 trees 0.8872983346 difference 0.0e+00
+exact mu [0.6, 0.3, 0.1] n 4 iteration 0.9038892444 best of 30 trees 0.9038892444 difference 3.3e-16
+exact mu [0.6, 0.3, 0.1] n 5 iteration 0.9142035825 best of 143 trees 0.9142035825 difference -4.4e-16
+exact mu [0.6, 0.3, 0.1] n 6 iteration 0.9191445541 best of 728 trees 0.9191445541 difference 0.0e+00

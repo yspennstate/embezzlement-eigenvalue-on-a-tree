@@ -1,0 +1,60 @@
+small cases: mu .5 .3 .2, n 8: F* 0.901018 (all trees: 0.9010); mu .5 .5, n 2, 11: error 0.1464 0.0622 (0.1464, 0.062)
+mu [0.5, 0.5] n      2  error 0.146447  Lam(ln n) 0.500000  ratio 0.2929  leading order 4.934802  shift 3.331
+mu [0.5, 0.5] n      4  error 0.094354  Lam(ln n) 0.292893  ratio 0.3221  leading order 1.233701  shift 3.626
+mu [0.5, 0.5] n      8  error 0.067890  Lam(ln n) 0.190983  ratio 0.3555  leading order 0.548311  shift 3.830
+mu [0.5, 0.5] n     16  error 0.052006  Lam(ln n) 0.133975  ratio 0.3882  leading order 0.308425  shift 3.979
+mu [0.5, 0.5] n     32  error 0.041494  Lam(ln n) 0.099031  ratio 0.4190  leading order 0.197392  shift 4.093
+mu [0.5, 0.5] n     64  error 0.034074  Lam(ln n) 0.076120  ratio 0.4476  leading order 0.137078  shift 4.183
+mu [0.5, 0.5] n    128  error 0.028591  Lam(ln n) 0.060307  ratio 0.4741  leading order 0.100710  shift 4.254
+mu [0.5, 0.5] n    256  error 0.024397  Lam(ln n) 0.048943  ratio 0.4985  leading order 0.077106  shift 4.313
+mu [0.5, 0.5] n    512  error 0.021102  Lam(ln n) 0.040507  ratio 0.5210  leading order 0.060923  shift 4.361
+mu [0.5, 0.5] n   1024  error 0.018458  Lam(ln n) 0.034074  ratio 0.5417  leading order 0.049348  shift 4.402
+mu [0.5, 0.5] n   2048  error 0.016299  Lam(ln n) 0.029058  ratio 0.5609  leading order 0.040783  shift 4.436
+mu [0.5, 0.5] n   4096  error 0.014508  Lam(ln n) 0.025072  ratio 0.5787  leading order 0.034269  shift 4.466
+mu [0.5, 0.5] n   8192  error 0.013005  Lam(ln n) nan  ratio nan  leading order 0.029200  shift 4.491
+mu [0.5, 0.5] n  16384  error 0.011730  Lam(ln n) nan  ratio nan  leading order 0.025178  shift 4.513
+mu [0.5, 0.5] concavity of G at n 1024: least relative second difference -3.32e-01 at N = 1022
+mu [0.7, 0.3] n      2  error 0.081670  Lam(ln n) 0.581670  ratio 0.1404  leading order 3.832731  shift 4.055
+mu [0.7, 0.3] n      4  error 0.053441  Lam(ln n) 0.305736  ratio 0.1748  leading order 0.958183  shift 4.484
+mu [0.7, 0.3] n      8  error 0.038340  Lam(ln n) 0.180072  ratio 0.2129  leading order 0.425859  shift 4.851
+mu [0.7, 0.3] n     16  error 0.029545  Lam(ln n) 0.118416  ratio 0.2495  leading order 0.239546  shift 5.122
+mu [0.7, 0.3] n     32  error 0.023703  Lam(ln n) 0.090332  ratio 0.2624  leading order 0.153309  shift 5.348
+mu [0.7, 0.3] n     64  error 0.019613  Lam(ln n) 0.068541  ratio 0.2862  leading order 0.106465  shift 5.531
+mu [0.7, 0.3] n    128  error 0.016584  Lam(ln n) 0.053098  ratio 0.3123  leading order 0.078219  shift 5.685
+mu [0.7, 0.3] n    256  error 0.014263  Lam(ln n) 0.042013  ratio 0.3395  leading order 0.059886  shift 5.817
+mu [0.7, 0.3] n    512  error 0.012435  Lam(ln n) 0.034581  ratio 0.3596  leading order 0.047318  shift 5.931
+mu [0.7, 0.3] n   1024  error 0.010962  Lam(ln n) 0.028871  ratio 0.3797  leading order 0.038327  shift 6.029
+mu [0.7, 0.3] n   2048  error 0.009753  Lam(ln n) 0.024451  ratio 0.3989  leading order 0.031675  shift 6.116
+mu [0.7, 0.3] n   4096  error 0.008746  Lam(ln n) 0.020932  ratio 0.4178  leading order 0.026616  shift 6.192
+mu [0.7, 0.3] n   8192  error 0.007896  Lam(ln n) nan  ratio nan  leading order 0.022679  shift 6.260
+mu [0.7, 0.3] n  16384  error 0.007171  Lam(ln n) nan  ratio nan  leading order 0.019555  shift 6.321
+mu [0.7, 0.3] concavity of G at n 1024: least relative second difference -7.82e-03 at N = 419
+mu [0.9, 0.1] n      2  error 0.025658  Lam(ln n) 0.123531  ratio 0.2077  leading order 1.085444  shift 3.815
+mu [0.9, 0.1] n      4  error 0.014962  Lam(ln n) 0.072048  ratio 0.2077  leading order 0.271361  shift 4.518
+mu [0.9, 0.1] n      8  error 0.010515  Lam(ln n) 0.061913  ratio 0.1698  leading order 0.120605  shift 4.963
+mu [0.9, 0.1] n     16  error 0.007876  Lam(ln n) 0.054002  ratio 0.1458  leading order 0.067840  shift 5.365
+mu [0.9, 0.1] n     32  error 0.006175  Lam(ln n) 0.029640  ratio 0.2083  leading order 0.043418  shift 5.724
+mu [0.9, 0.1] n     64  error 0.005024  Lam(ln n) 0.021154  ratio 0.2375  leading order 0.030151  shift 6.030
+mu [0.9, 0.1] n    128  error 0.004193  Lam(ln n) 0.017058  ratio 0.2458  leading order 0.022152  shift 6.300
+mu [0.9, 0.1] n    256  error 0.003572  Lam(ln n) 0.014782  ratio 0.2416  leading order 0.016960  shift 6.538
+mu [0.9, 0.1] n    512  error 0.003092  Lam(ln n) 0.011724  ratio 0.2637  leading order 0.013401  shift 6.749
+mu [0.9, 0.1] n   1024  error 0.002710  Lam(ln n) 0.009238  ratio 0.2934  leading order 0.010854  shift 6.941
+mu [0.9, 0.1] n   2048  error 0.002400  Lam(ln n) 0.007903  ratio 0.3037  leading order 0.008971  shift 7.115
+mu [0.9, 0.1] n   4096  error 0.002146  Lam(ln n) 0.006782  ratio 0.3164  leading order 0.007538  shift 7.273
+mu [0.9, 0.1] n   8192  error 0.001932  Lam(ln n) nan  ratio nan  leading order 0.006423  shift 7.417
+mu [0.9, 0.1] n  16384  error 0.001752  Lam(ln n) nan  ratio nan  leading order 0.005538  shift 7.550
+mu [0.9, 0.1] concavity of G at n 1024: least relative second difference -8.54e-02 at N = 26
+mu [0.5, 0.3, 0.2] n      2  error 0.199233  Lam(ln n) 0.646447  ratio 0.3082  leading order 10.889316  shift 4.431
+mu [0.5, 0.3, 0.2] n      4  error 0.131754  Lam(ln n) 0.458702  ratio 0.2872  leading order 2.722329  shift 4.915
+mu [0.5, 0.3, 0.2] n      8  error 0.098982  Lam(ln n) 0.335421  ratio 0.2951  leading order 1.209924  shift 5.191
+mu [0.5, 0.3, 0.2] n     16  error 0.078686  Lam(ln n) 0.254116  ratio 0.3096  leading order 0.680582  shift 5.382
+mu [0.5, 0.3, 0.2] n     32  error 0.064195  Lam(ln n) 0.197575  ratio 0.3249  leading order 0.435573  shift 5.562
+mu [0.5, 0.3, 0.2] n     64  error 0.053913  Lam(ln n) 0.155620  ratio 0.3464  leading order 0.302481  shift 5.692
+mu [0.5, 0.3, 0.2] n    128  error 0.046026  Lam(ln n) 0.124199  ratio 0.3706  leading order 0.222231  shift 5.810
+mu [0.5, 0.3, 0.2] n    256  error 0.039898  Lam(ln n) 0.101033  ratio 0.3949  leading order 0.170146  shift 5.906
+mu [0.5, 0.3, 0.2] n    512  error 0.034985  Lam(ln n) 0.083890  ratio 0.4170  leading order 0.134436  shift 5.990
+mu [0.5, 0.3, 0.2] n   1024  error 0.030983  Lam(ln n) 0.070871  ratio 0.4372  leading order 0.108893  shift 6.063
+mu [0.5, 0.3, 0.2] n   2048  error 0.027667  Lam(ln n) 0.060709  ratio 0.4557  leading order 0.089994  shift 6.127
+mu [0.5, 0.3, 0.2] n   4096  error 0.024883  Lam(ln n) 0.052614  ratio 0.4729  leading order 0.075620  shift 6.182
+mu [0.5, 0.3, 0.2] concavity of G at n 1024: least relative second difference -4.75e-02 at N = 55
+exit 0

@@ -1,0 +1,20 @@
+kappa 1.0 S 1.6449 nu 0.7871 j_nu^2 12.5466 pi^2 9.8696 step 0.05
+L 40 sine order 0.500 2 L^2 (1-F)/S^2 = 7.1015 a 18.0 b 0.5 ln n 40.00
+L 40 nu order 0.787 2 L^2 (1-F)/S^2 = 6.6692 a 13.0 b 0.5 ln n 40.00
+L 40 larger order 1.074 2 L^2 (1-F)/S^2 = 6.4787 a 10.0 b 1.0 ln n 39.99
+L 160 sine order 0.500 2 L^2 (1-F)/S^2 = 11.0876 a 14.0 b 0.5 ln n 159.99
+L 160 nu order 0.787 2 L^2 (1-F)/S^2 = 10.0775 a 10.5 b 0.5 ln n 159.98
+L 160 larger order 1.074 2 L^2 (1-F)/S^2 = 9.8250 a 8.5 b 4.0 ln n 160.02
+L 640 sine order 0.500 2 L^2 (1-F)/S^2 = 12.6777 a 13.0 b 0.5 ln n 640.00
+L 640 nu order 0.787 2 L^2 (1-F)/S^2 = 11.6579 a 10.0 b 1.5 ln n 640.00
+L 640 larger order 1.074 2 L^2 (1-F)/S^2 = 11.5975 a 8.5 b 9.5 ln n 639.99
+L 2560 sine order 0.500 2 L^2 (1-F)/S^2 = 13.0862 a 12.0 b 0.5 ln n 2560.00
+L 2560 nu order 0.787 2 L^2 (1-F)/S^2 = 12.2477 a 10.0 b 3.5 ln n 2560.00
+L 2560 larger order 1.074 2 L^2 (1-F)/S^2 = 12.3625 a 8.0 b 22.0 ln n 2560.02
+kappa 1.0 S 1.6449 nu 0.7871 j_nu^2 12.5466 pi^2 9.8696 step 0.025
+L 40 sine order 0.500 2 L^2 (1-F)/S^2 = 7.0333 a 19.0 b 0.5 ln n 40.00
+L 40 nu order 0.787 2 L^2 (1-F)/S^2 = 6.6127 a 13.5 b 0.5 ln n 40.00
+L 40 larger order 1.074 2 L^2 (1-F)/S^2 = 6.4299 a 11.0 b 2.0 ln n 39.99
+L 160 sine order 0.500 2 L^2 (1-F)/S^2 = 11.0466 a 14.5 b 0.5 ln n 159.99
+L 160 nu order 0.787 2 L^2 (1-F)/S^2 = 10.0467 a 11.0 b 0.5 ln n 159.98
+L 160 larger order 1.074 2 L^2 (1-F)/S^2 = 9.7965 a 9.0 b 4.0 ln n 160.00

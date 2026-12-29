@@ -1,0 +1,995 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,lmodern,array,booktabs,longtable,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Embezzlement of entanglement as an eigenvalue problem on a tree},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Ann}{\varnothing}
+\emergencystretch=3em
+\raggedbottom
+
+\makeatletter
+\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}
+\makeatother
+\title[Embezzlement on a tree]{Embezzlement of entanglement as an eigenvalue problem on a tree}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+\subjclass[2020]{Primary 81P40; Secondary 05C50, 60J10, 81Q10, 94A17}
+\keywords{Embezzlement of entanglement, Schmidt rank, eigenvalues of trees, killed random walk, inverse-square potential, Bessel zeros}
+
+\date{December 29, 2026}
+
+\begin{document}
+\pagestyle{plain}
+
+\begin{abstract}
+A shared entangled state can be used to create a second entangled state while it is itself returned almost unchanged. For every target we give an exact formula for the smallest error with a shared state of Schmidt rank $n$. It is an eigenvalue problem on trees with $n$ vertices. For large $n$ the tree becomes a random walk that is killed at $\ln n$, and the error is asymptotic to the lowest eigenvalue of this walk. For a target of finite rank with entropy $S$ the error is $\pi^2S^2/(2(\ln n+O(1))^2)$. For infinite rank and finite $S$ we compare it with the ground state energy $E$ of a Schr\"odinger operator on $(0,\ln n)$, whose potential is the weight of the small Schmidt coefficients. The error is at least $E/2$ to leading order, with equality for light tails, and it can be much larger for heavier ones. In a critical case $\pi^2$ is replaced by $j_\nu^2$, where $j_\nu$ is a zero of a Bessel function.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The question}
+Alice and Bob share a pure state $\xi$ of Schmidt rank at most $n$. They want the state $\varphi=\sum_j\sqrt{\mu_j}\,\ket{jj}$ in addition, where $\mu_1\ge\mu_2\ge\cdots$ are probabilities, and they want to keep $\xi$. Van Dam and Hayden~\cite{vDH03} showed that local unitaries can do this with an error that tends to zero as $n\to\infty$, and called it embezzlement. Let
+\begin{equation}\label{eq:F}
+F(\xi)=\max_{U,V}\bigl|\langle\xi\otimes\varphi,(U\otimes V)\,\xi\otimes\ket{11}\rangle\bigr|,\qquad F^*(n)=\max_\xi F(\xi),
+\end{equation}
+where $U$, $V$ are unitaries of Alice and of Bob and $\xi$ runs over the states of Schmidt rank at most $n$. What is $F^*(n)$?
+
+For a maximally entangled target the answer is known for every $n$~\cite{Sh26a}. For a target of finite rank with entropy $S=-\sum_j\mu_j\ln\mu_j$ the leading order is known~\cite{Sh26b},
+\begin{equation}\label{eq:finite}
+1-F^*(n)=(1+o(1))\,\frac{\pi^2S^2}{2\ln^2n}.
+\end{equation}
+Here we give a formula for every target and every $n$. From it we find the leading order for targets of infinite rank, where the constant in~\eqref{eq:finite} can change, and so can the rate. We assume $\mu_1<1$ throughout. By~\cite[Theorem 1]{Sh26b} the number $F^*(n)$ is the same if Alice and Bob may also use classical communication, so all results below hold for that case too.
+
+\subsection*{A formula for every rank}
+We call the indices $j$ letters\phantomsection\label{def:c}, and $c_j=-\ln\mu_j$ the size of $j$. A word\phantomsection\label{def:w} is a finite sequence $w=j_1\cdots j_l$ of letters, and $\Ann$ is the empty word. Let $\mu(w)=\mu_{j_1}\cdots\mu_{j_l}$ and $C(w)=c_{j_1}+\dots+c_{j_l}$. A finite set $W$ of words is admissible if it contains $\Ann$ and all prefixes of its words, and if no word of $W$ begins with the letter $1$. For a function $a$ on $W$ let
+\begin{equation}\label{eq:Q}
+Q_W(a)=\sqrt{\mu_1}\,a(\Ann)^2+\sum_{w,\,wj\in W}\sqrt{\mu_j}\,a(w)\,a(wj) .
+\end{equation}
+
+\begin{thm}\label{thm:exact}
+For every $n$, $F^*(n)$ is the maximum of $Q_W(a)$ over the admissible sets $W$ with at most $n$ words and the functions $a$ on $W$ with $\sum_wa(w)^2=1$.
+\end{thm}
+
+An admissible set is a tree in which $w$ is joined to $wj$, with a loop at the root $\Ann$. So $F^*(n)$ is the largest eigenvalue that a tree with $n$ vertices can have, when the edge to a child with the letter $j$ has the weight $\frac12\sqrt{\mu_j}$ and the loop has the weight $\sqrt{\mu_1}$. The numbers $a(w)^2$ are the squared Schmidt coefficients of the best $\xi$. Figure~\ref{fig:tree} shows the best tree in an example, and Figure~\ref{fig:small} shows exact values for small $n$. For $\mu=(\frac12,\frac12)$ and $n=2$ the tree has two vertices, and the error is $(2-\sqrt2)/4=0.146$. With $n=11$ it is $0.062$.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/tree.tex}
+\caption{The best tree for $\mu=(\frac12,\frac3{10},\frac15)$ and $n=8$. The letters are written at the edges, and the loop at the root has the letter $1$. The areas of the disks are proportional to $a(w)^2$, the squared Schmidt coefficients of the best shared state. The overlap is $F^*(8)=0.9010$.}
+\label{fig:tree}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/small.tex}
+\caption{The smallest error $1-F^*(n)$ for $\mu=(\mu_1,1-\mu_1)$, from Theorem~\ref{thm:exact} by going through all trees. Circles: $\mu_1=0.5$. Squares: $\mu_1=0.7$. Triangles: $\mu_1=0.9$.}
+\label{fig:small}
+\end{figure}
+
+\subsection*{Large rank: a random walk}
+Let $L=\ln n$. If letters are drawn independently with the law $\mu$, the sizes of the words $j_1$, $j_1j_2$, \dots\ form a random walk on the half line. For large $n$ the best tree is replaced by this walk, killed when it passes $L$. For $L>0$ let $\Lambda(L)$ be the supremum of the numbers $e$ for which the equation
+\begin{equation}\label{eq:rec}
+\frac1{g(x)}=2-2e-\sum_{j:\,c_j\le L-x}\mu_j\,g(x+c_j)
+\end{equation}
+has a solution $g>0$ on $[0,L]$. The equation determines $g$ from $x=L$ down to $x=0$, so $\Lambda(L)$ is easy to compute. We shall see in Section~\ref{sec:walk} that it is the lowest eigenvalue of the killed walk. Let
+\begin{equation}\label{eq:T}
+T(u)=\sum_{j:\,c_j\ge u}\mu_j
+\end{equation}
+be the probability that a letter has size at least $u$. The entropy $S=\sum_j\mu_jc_j=\int_0^\infty T(u)\,du$ is the mean size.
+
+\begin{thm}\label{thm:walk}
+For every target $1-F^*(n)\sim\Lambda(\ln n)$ as $n\to\infty$. More precisely, there is a constant $C$ that depends only on $\mu_1$ such that for all large $n$, with $\Lambda=\Lambda(\ln n)$,
+\begin{equation}\label{eq:walk}
+\Bigl(1-\frac C{\ln(1/\Lambda)}\Bigr)\,\Lambda\le1-F^*(n)\le\bigl(1+C\sqrt\Lambda\,\bigr)\,\Lambda .
+\end{equation}
+\end{thm}
+
+Here $\sim$ means that the ratio tends to $1$. In words: the best shared state for a large rank is the ground state of a random walk that must not travel farther than $\ln n$.
+
+\subsection*{Finite rank: a bounded shift}
+For targets of finite rank we can say more.
+
+\begin{thm}\label{thm:finite}
+Let the target have finite rank and entropy $S$. There is a constant $C$ that depends only on the target such that for all large $n$
+\[
+\frac{\pi^2S^2}{2(\ln n+C)^2}\le1-F^*(n)\le\frac{\pi^2S^2}{2(\ln n-C)^2} .
+\]
+The lower bound holds for every $n\ge1$.
+\end{thm}
+
+So the term $o(1)$ in~\eqref{eq:finite} is $O(1/\ln n)$. The proof of the lower bound rests on a recursion for $F^*(n)$, Proposition~\ref{prop:rec}. The recursion also makes $F^*(n)$ easy to compute. Figure~\ref{fig:shift} shows the shift of $\ln n$ up to $n=2^{14}$.
+
+\subsection*{Finite entropy: a Schr\"odinger operator}
+For $S<\infty$ and $L>0$ let $E(L)$ be the lowest eigenvalue of
+\begin{equation}\label{eq:H}
+-S^2\frac{d^2}{dt^2}+T(t)\qquad\text{on }(0,L)
+\end{equation}
+with zero boundary values. This is the continuous form of the walk. Is it also its limit?
+
+\begin{thm}\label{thm:cont}
+Let $S<\infty$.
+\begin{enumerate}
+\item[(i)] $\Lambda(L)\ge(1-o(1))\,\frac12E(L)$ as $L\to\infty$.
+\item[(ii)] If $u^{4/3}T(u)\to0$ as $u\to\infty$, then $\Lambda(L)\sim\frac12E(L)$.
+\item[(iii)] For every $C$ there is a target with $S<\infty$ and $T(u)=O(u^{-4/3})$ such that $\Lambda(L)\ge C\,E(L)$ for arbitrarily large $L$.
+\end{enumerate}
+\end{thm}
+
+By Theorem~\ref{thm:walk} the same three statements hold with $1-F^*(n)$ in place of $\Lambda(\ln n)$. By (iii) the hypothesis in (ii) cannot be dropped. For three kinds of tails we find $E(L)$ explicitly. Let $j_\nu$ be the first positive zero of the Bessel function $J_\nu$.
+
+\begin{cor}\label{cor:main}\leavevmode
+\begin{enumerate}
+\item[(a)] If $u^2T(u)\to0$ as $u\to\infty$, then~\eqref{eq:finite} holds.
+\item[(b)] If $u^2T(u)\to\kappa$ with $0<\kappa<\infty$, then
+\[
+1-F^*(n)=(1+o(1))\,\frac{S^2j_\nu^2}{2\ln^2n},\qquad\nu=\sqrt{\tfrac14+\tfrac{\kappa}{S^2}}.
+\]
+\item[(c)] If $T$ is regularly varying with index $-a$, $0\le a\le2$, and $u^2T(u)\to\infty$, then
+\[
+1-F^*(n)=(1+o(1))\,\tfrac12\,T(\ln n).
+\]
+Here $S$ may be infinite.
+\end{enumerate}
+\end{cor}
+
+Since $j_{1/2}=\pi$, part (a) is part (b) with $\kappa=0$. The three cases occur in the family $\mu_j=1/(Z\,j\ln^{1+a}j)$, $j\ge2$. There $\sum_{i>j}\mu_i\sim1/(aZ\ln^aj)$ and $c_j\sim\ln j$, so $T(u)\sim1/(aZu^a)$. For $a>2$ we are in case (a), for $a=2$ in case (b) with $\kappa=1/(2Z)$, and for $0<a<2$ in case (c). The entropy is finite for $a>1$. So for $1<a<2$ the entropy is finite and the error is much larger than $1/\ln^2n$. In words: a target of infinite rank costs as much as one of finite rank with the same entropy, unless its small Schmidt coefficients carry a weight of order $1/u^2$ or more below $e^{-u}$. Figure~\ref{fig:const} shows the constant in (b), and Figure~\ref{fig:exponent} the rate in this family.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/const.tex}
+\caption{The constant $j_\nu^2$ of Corollary~\ref{cor:main}(b) as a function of $\kappa/S^2=\nu^2-\frac14$. It starts at $\pi^2$ (dashed line), the value for targets of finite rank.}
+\label{fig:const}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/exponent.tex}
+\caption{The power of $1/\ln n$ in the smallest error for the targets $\mu_j=1/(Z\,j\ln^{1+a}j)$. In the gray region the entropy is infinite. The entropy is finite for $a>1$, but the power $2$ of finite rank is reached only at $a=2$.}
+\label{fig:exponent}
+\end{figure}
+
+There are also targets for which, by the computation in Figure~\ref{fig:steps}, $\ln^2n\,(1-F^*(n))$ has no limit. Let $T(u)=4^{-2i}(1+o(1))$ for $4^{i-1}<u\le4^i$ and $i\to\infty$. Such a target has letters whose sizes are close to the powers of $4$, and $u^2T(u)$ stays between $\frac1{16}$ and $1$ up to $o(1)$. As in the proof of Lemma~\ref{lem:values}, $\ln^2n\,(1-F^*(n))$ converges if $n\to\infty$ with $\ln n=4^{m+x}$, where $m$ runs through the integers and $x$ is fixed. In that computation the limit depends on $x$. So the constant goes up and down with a fixed period in $\ln\ln n$.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/steps.tex}
+\caption{A target without a constant: $L^2E(L)/S^2$ with $L=\ln n$, which is twice the leading order of $\ln^2n\,(1-F^*)/S^2$, for tails with $T(u)=4^{-2i}$ on $4^{i-1}<u\le4^i$. Here $\ln n=4^{m+x}$ with a large integer $m$, and the curves have period $1$. Solid: $S=1$, dashed: $S=\frac12$, dotted: $S=\frac14$. Thin line: $\pi^2$. The maxima are at $0.2$ to $0.34$ after an integer, where the edge $\ln n$ has passed a power of $4$ by little and the new low step of $T$ is still short.}
+\label{fig:steps}
+\end{figure}
+
+\subsection*{Two examples from physics}
+If $\sum_j\mu_jc_j^2<\infty$, then $u^2T(u)\to0$ and part (a) of the corollary applies.
+
+\emph{Squeezed light.}\phantomsection\label{def:N} Two modes with $N$ photons each on average have $\mu_j=N^{j-1}/(N+1)^j$. So $c_j$ grows linearly in $j$, $T$ decays exponentially, and
+\begin{equation}\label{eq:S}
+S=(N+1)\ln(N+1)-N\ln N .
+\end{equation}
+By (a) the infinite rank of this state costs nothing to leading order.
+
+\emph{Half of a gapped chain.} Cut an infinite spin chain in its ground state into two halves. For the transverse Ising chain and the XXZ chain away from criticality the numbers $c_j$ are, up to a constant, the energies of free fermions with equally spaced levels~\cite{PKL99}. The number of $j$ with $c_j\le u$ is $e^{O(\sqrt u)}$, so again $T$ decays exponentially up to such a factor, and (a) applies. Figure~\ref{fig:tails} shows the tails of both examples.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/tails.tex}
+\caption{The weight $T(u)$ for squeezed light with one photon per mode (solid), for half of an infinite Ising chain in the disordered phase, with fermion levels $1,3,5,\dots$ (dashed), and the law $\min(1,u^{-2})$ (dotted), which is the border between (a) and (c). For large $u$ both physical examples are far below the border.}
+\label{fig:tails}
+\end{figure}
+
+\subsection*{Why a tree, and why a potential}
+Let $p_1\ge p_2\ge\cdots$\phantomsection\label{def:p0} be the squared Schmidt coefficients of $\xi$. Those of $\xi\otimes\varphi$ are the products $p_i\mu_j$. The best unitaries pair the $r$-th coefficient of $\xi$ with the $r$-th largest product, say $p_i\mu_j$. In this way each rank $r$ gets a parent $i$ and a letter $j$. A product is never larger than its factor $p_i$, so parents have smaller ranks, and we get a tree.
+
+Along the tree the coefficient of a word $w$ is about $\mu(w)$ times a slowly varying factor $f(w)^2$. A word with $C(w)>\ln n$ would have a weight below $1/n$, and there is no room for all of these. This is why the walk is killed at $\ln n$. The error has two sources. On average $C(w)$ moves by $S$ in each step, and the change of $f$ along the way costs $\frac12S^2\int g'^2$ if $f(w)=g(C(w))$. That is the kinetic energy in~\eqref{eq:H}. From $x$ a letter of size $c_j>L-x$ leads out of the tree, and this costs $\frac12\int g(x)^2\,T(L-x)\,dx$. That is the potential energy, with $t=L-x$. When $T(u)=\kappa/u^2$ both terms are of order $1/L^2$, and the best $g$ is the ground state in an inverse-square potential. On the scale $x/L$ it is
+\begin{equation}\label{eq:u}
+g(x)=c\,\sqrt{1-x}\;J_\nu\bigl(j_\nu(1-x)\bigr),\qquad0<x<1,
+\end{equation}
+with a constant $c$ (Figure~\ref{fig:ground}, top and bottom). For a lighter tail the potential is negligible, and for a heavier tail the kinetic energy is.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/ground.tex}
+
+\medskip
+\input{figs/potential.tex}
+\caption{Top: the weight $g(x)^2$ of the best state on the scale $x=\ln i/\ln n$, from~\eqref{eq:u}, for $\kappa/S^2=0$ (solid), $2$ (dashed) and $12$ (dotted). A heavy tail of the target pushes the weight towards small ranks, away from the edge $x=1$ where large letters are lost. Bottom: the potential $\kappa/(S^2(1-x)^2)$ for $\kappa/S^2=2$ (solid), its lowest level $j_\nu^2=20.19$ (dashed), and $10\,g(x)^2$ drawn upwards from this level (dotted). The potential reaches the level at $x=0.685$. Only $4.4$ percent of the weight lies to the right of this point.}
+\label{fig:ground}
+\end{figure}
+
+The Schr\"odinger operator sees one large letter at a time. After a large letter that is not lost, the word stands closer to the edge, where the next large letter is lost. One can avoid this by lowering $f$ to $0$ in the next $\Delta$ steps. Let $\omega$ be the weight of the large letters. In each step of the walk the lowering costs about $\omega/\Delta$, and a second large letter that comes too early costs about $\omega^2\Delta$. The sum is smallest for $\Delta\approx\omega^{-1/2}$, where it is of order $\omega^{3/2}$. This is small compared with $1/L^2$ if $\omega$ is small compared with $L^{-4/3}$, and here the power $\frac43$ in Theorem~\ref{thm:cont} comes from. If $k$ large letters in a row lead beyond the edge from every start, but fewer need not, the cost is of order $\omega^{2-2^{1-k}}$ (Proposition~\ref{prop:jumps}).
+
+\subsection*{The proof}
+Theorem~\ref{thm:exact} follows from the pairing just described, once ties are ordered with care (Section~\ref{sec:exact}). The walk and its eigenvalue $\Lambda$ are studied in Section~\ref{sec:walk}. All lower bounds there come from test functions $g>0$ that satisfy~\eqref{eq:rec} with an inequality.
+
+The upper bound in~\eqref{eq:walk} is short. We put the words of the walk under one child of the root. The lower bound is the main step (Section~\ref{sec:bounds}). The best tree has $n$ vertices, but it may contain words of any size. Such words are rare in the tree, and still the function $f$ could be very large on them. We cut $f$ at the heights $e^{\theta+iR}$, $i\in\mathbb Z$, and into connected pieces. The energies of the pieces add up to at most the energy of $f$, and for a good $\theta$ almost no mass is lost. So one piece is almost as good as $f$. On this piece $f$ varies by the factor $e^R$ at most, and words of size far above $\ln n$ can be dropped.
+
+For Theorem~\ref{thm:finite} we do not cut (Section~\ref{sec:finite}). If $\Ann$ is removed from a tree, the rest falls into one tree for each letter. So the best tree with $n$ vertices is found from the best trees with fewer vertices. We bound the solution of this recursion by a function of $\ln n$ that solves an ordinary differential equation.
+
+For Theorem~\ref{thm:cont}(i) we use $g=1+\sigma\psi'/\psi$, where $\psi$ is the ground state of an operator close to~\eqref{eq:H} (Sections~\ref{sec:state} and~\ref{sec:lower}). For (ii) and for case (c) of the corollary we use test functions that depend on the length of the word and on its large letters (Section~\ref{sec:upper}). Several large letters are treated in Section~\ref{sec:jumps}, which gives (iii). Section~\ref{sec:num} contains numbers and an estimate for squeezed light, and Section~\ref{sec:open} open problems. The notation is listed in the \hyperref[app:notation]{table} after the references.
+
+Table~\ref{tab:map} shows how the sections depend on each other.
+
+\begin{table}[tbp]
+\centering
+\begin{tabular}{@{}lp{0.39\textwidth}p{0.43\textwidth}@{}}
+\toprule
+Section & What it proves & What it uses\\
+\midrule
+\ref{sec:exact} & Theorem~\ref{thm:exact} & the pairing formula~\eqref{eq:pairs}\\
+\ref{sec:walk} & properties of $\Lambda$ & positive solutions of~\eqref{eq:rec}\\
+\ref{sec:bounds} & Theorem~\ref{thm:walk} & Theorem~\ref{thm:exact}, Section~\ref{sec:walk}\\
+\ref{sec:finite} & Theorem~\ref{thm:finite}, Proposition~\ref{prop:rec} & Theorem~\ref{thm:exact}, upper bound of Section~\ref{sec:bounds}\\
+\ref{sec:state} & bounds for the ground state of~\eqref{eq:H} & \\
+\ref{sec:lower} & Theorem~\ref{thm:cont}(i) & Lemma~\ref{lem:super}, Section~\ref{sec:state}\\
+\ref{sec:upper} & Theorem~\ref{thm:cont}(ii), Corollary~\ref{cor:main} & Theorems~\ref{thm:walk} and~\ref{thm:cont}(i), Section~\ref{sec:state}\\
+\ref{sec:jumps} & Proposition~\ref{prop:jumps}, Theorem~\ref{thm:cont}(iii) & Lemma~\ref{lem:super}\\
+\bottomrule
+\end{tabular}
+\caption{A map of the paper: the statements proved in each section and the earlier results used there. Sections~\ref{sec:num} and~\ref{sec:open} contain numbers and open problems.}
+\label{tab:map}
+\end{table}
+
+\subsection*{Related work}
+Leung, Toner and Watrous~\cite{LTW13} bound the overlap from entropy. Leung and Wang~\cite{LW14} study which sequences of states embezzle every target of finite rank, and Zanoni, Theurer and Gour~\cite{ZTG24} characterise the families that do so with communication. The formula~\eqref{eq:pairs} for the best overlap, from which we start, is due to Vidal, Jonathan and Nielsen~\cite{VJN00}. George and Chitambar~\cite{GC24} study conversions of pure states without communication. They ask for the best shared state of a given Schmidt rank for two given states, find good ones for pairs of qubits by a numerical search, and explain why a proof that a candidate is best seems hard. Theorem~\ref{thm:exact} solves this problem when the first state is a product state. For a maximally entangled target $F^*(n)$ was found in~\cite{Sh26a}, and~\eqref{eq:finite} was proved in~\cite{Sh26b} with many copies of the target. There the lower bound in~\eqref{eq:finite} is also shown for targets of infinite rank with finite entropy, by the copies. The matching upper bound is proved there and in~\cite{Sh26a} with explicit states, for targets of finite rank. New here are the formula for all targets, the reduction to a walk, the bounded shift in Theorem~\ref{thm:finite}, the matching construction and the leading order for infinite rank, cases (b) and (c) of Corollary~\ref{cor:main}, and Theorem~\ref{thm:cont}. The proof of~\eqref{eq:finite} given here does not use copies.
+
+Van Luijk, Stottmeister, Werner and Wilming~\cite{LSWW24,LSWW24b} let the shared state be a state of an infinite system, such as a relativistic quantum field, and find when it embezzles every finite target with arbitrarily small error. Here it is the target that may be infinite, and the shared state has a finite rank. Zhang, Liu and Chen~\cite{ZLC26} also use the logarithm of the Schmidt rank as coordinate. They ask how much a given many-body state can lend when classical communication is allowed, and find that the diffusion of a conserved charge widens its spectrum. Sierant~\cite{Sie26} shows that a sequence of states embezzles every target with classical communication exactly when its spectrum moves away from the spectra of all collections of Bell pairs. Kera, van Luijk, Stottmeister and Wilming~\cite{KLSW25} show that Gaussian operations are enough when the shared state and the target are Gaussian states of fermions. Liu~\cite{Liu25} shows that a state which embezzles a target without error contains infinitely many copies of it. The solution of the inverse-square potential on an interval by Bessel functions is classical~\cite{Wat44}, and we use the theory of regular variation from~\cite{BGT87}.
+
+\section{The exact formula}\label{sec:exact}
+
+Let $\xi$ have the squared Schmidt coefficients $p_1\ge p_2\ge\cdots$\phantomsection\label{def:p}, at most $n$ of them positive, and let $q_1\ge q_2\ge\cdots$\phantomsection\label{def:q} be the products $p_i\mu_j$ in decreasing order. By~\cite{VJN00},
+\begin{equation}\label{eq:pairs}
+F(\xi)=\sum_r\sqrt{p_rq_r} .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+\emph{At most the maximum.} Order the pairs $(i,j)$ with $p_i>0$ by decreasing $p_i\mu_j$. Among equal products the pair with the smaller $i$ comes first, and for equal $i$ the one with the smaller $j$. Let $(i(r),j(r))$\phantomsection\label{def:ir} be the $r$-th pair, so that $q_r=p_{i(r)}\mu_{j(r)}$. For $i'<i(r)$ the pair $(i',1)$ comes before $(i(r),j(r))$, because $p_{i'}\mu_1\ge p_{i(r)}\mu_{j(r)}$ and a tie is decided for $i'$. These are $i(r)-1$ pairs, so $i(r)\le r$. If $i(r)=r$, then no other pair comes before $(i(r),j(r))$. In particular $(i(r),1)$ does not, and so $j(r)=1$.
+
+Join each $r$ with $p_r>0$ to $i(r)$. Since $i(r)\le r$, the graph is a union of trees, and the root of each tree has a loop with the letter $1$. The children of a vertex have different letters, since the pairs are different. No child of a root has the letter $1$, since this pair is the loop. Give the root the empty word, and give the child of $w$ with the letter $j$ the word $wj$. Then each tree is an admissible set $W$ with at most $n$ words, and its part of the sum~\eqref{eq:pairs} is $Q_W(a)$ with $a(w)=\sqrt{p_r}$ at the vertex $r$ with the word $w$. The squares of all these numbers add up to $1$. So $F(\xi)$ is at most the largest value of a form $Q_W$ on unit vectors.
+
+\emph{At least the maximum.} Let $W$ be admissible with at most $n$ words and let $a$ be a unit vector on $W$. Replacing $a$ by $|a|$ does not lower $Q_W(a)$, so let $a\ge0$. Let $p$ be the decreasing rearrangement of the numbers $a(w)^2$, and let $r(w)$ be the place of $w$ in it. To $w=vj$ we assign the product $p_{r(v)}\mu_j$, and to $\Ann$ the product $p_{r(\Ann)}\mu_1$. Different words get different pairs, because no word of $W$ begins with $1$. By the rearrangement inequality the sum~\eqref{eq:pairs} is at least the sum over the assigned products, which is $Q_W(a)$.
+
+\emph{The maximum exists.} If the letter $j$ is used after $w$ and a smaller letter $j'$ is not, and $(w,j')\ne(\Ann,1)$, we may replace $j$ by $j'$ in all words that begin with $wj$. For $a\ge0$ this does not lower $Q_W(a)$, since $\mu_{j'}\ge\mu_j$. So it is enough to consider the sets $W$ in which the letters after each word are the first ones allowed. For given $n$ there are finitely many.
+\end{proof}
+
+Let $f=a/\sqrt\mu$\phantomsection\label{def:f} on $W$ and $f=0$ on all other words, with $\sum_wa(w)^2=1$. Since $\sum_j\mu(wj)=\mu(w)$, expanding the squares gives
+\begin{equation}\label{eq:dir}
+1-Q_W(a)=\frac12\sum_{(w,j)\ne(\Ann,1)}\mu(wj)\bigl(f(wj)-f(w)\bigr)^2+\frac12\bigl(1-\sqrt{\mu_1}\bigr)^2f(\Ann)^2 .
+\end{equation}
+All terms are nonnegative. In particular
+\begin{equation}\label{eq:rootsmall}
+f(\Ann)^2\le\frac{2\,(1-Q_W(a))}{(1-\sqrt{\mu_1})^2} .
+\end{equation}
+
+\section{The random walk}\label{sec:walk}
+
+We now consider all words, also those that begin with $1$, and bound their size $C(w)$ instead of their number. For a function $h$ of words with finite support let $\|h\|^2=\sum_w\mu(w)h(w)^2$\phantomsection\label{def:norm} and
+\begin{equation}\label{eq:energy}
+\mathcal E(h)=\frac12\sum_{w,j}\mu(wj)\bigl(h(wj)-h(w)\bigr)^2+\frac12h(\Ann)^2=\|h\|^2-\sum_{w,j}\mu(wj)\,h(w)h(wj) .
+\end{equation}
+Let $j_1,j_2,\dots$ be independent letters with the law $\mu$, let $h_l=h(j_1\cdots j_l)$ and $h_{-1}=0$. Then $\mathcal E(h)=\frac12\sum_{l\ge0}\E(h_l-h_{l-1})^2$ and $\|h\|^2=\sum_{l\ge0}\E h_l^2$. The sizes $C(j_1\cdots j_l)$, $l\ge0$, form a random walk that starts at $0$. Let $\mathcal W_L$\phantomsection\label{def:WL} be the set of words with $C(w)\le L$, and
+\begin{equation}\label{eq:Lam}
+\Lambda(L)=\inf\Bigl\{\frac{\mathcal E(h)}{\|h\|^2}:\ h\ne0,\ h=0\text{ outside }\mathcal W_L\Bigr\} .
+\end{equation}
+By Lemma~\ref{lem:super} below this is the number defined by~\eqref{eq:rec}. Each step of the walk is at least $c_1$, so the walk visits an interval $(x-1,x]$ at most $1+1/c_1$ times. The words $w$ with $C(w)$ in this interval have weight at least $e^{-x}$ each, so there are at most $(1+1/c_1)e^x$ of them. We add this over $x=L,L-1,\dots$ and get
+\begin{equation}\label{eq:count}
+|\mathcal W_L|\le2\,(1+1/c_1)\,e^L .
+\end{equation}
+Since $\mathcal W_L$ grows with $L$, $\Lambda$ is nonincreasing.
+
+\begin{lem}\label{lem:super}
+Let $g>0$ be a function on $\mathcal W_L$ and $e$ a number with
+\[
+\frac1{g(w)}+\sum_{j:\,wj\in\mathcal W_L}\mu_j\,g(wj)\le2-2e\qquad\text{for all }w\in\mathcal W_L .
+\]
+Then $\Lambda(L)\ge e$. Moreover $\Lambda(L)$ is the supremum of the $e$ for which~\eqref{eq:rec} has a solution $g>0$ on $[0,L]$. For $e<\Lambda(L)$ this solution, $g_e$\phantomsection\label{def:ge}, is nonincreasing.
+\end{lem}
+
+\begin{proof}
+Let $h=0$ outside $\mathcal W_L$. We add the inequalities $2h(w)h(wj)\le g(wj)h(w)^2+h(wj)^2/g(wj)$ with the weights $\mu(wj)$. This gives
+\begin{align*}
+2\sum_{w,j}\mu(wj)h(w)h(wj)&\le\sum_w\mu(w)h(w)^2\Bigl[\sum_{j:\,wj\in\mathcal W_L}\mu_jg(wj)+\frac1{g(w)}\Bigr]\\
+&\le(2-2e)\|h\|^2 ,
+\end{align*}
+which is $\mathcal E(h)\ge e\|h\|^2$. A solution of~\eqref{eq:rec} gives such a function through $g(C(w))$.
+
+Conversely let $e<\Lambda(L)$. In the variable $a=\sqrt\mu\,h$ the form $\mathcal E$ on $\mathcal W_L$ is given by a symmetric matrix $H$\phantomsection\label{def:H} with $H\ge\Lambda(L)$, and $2H$ has the entries $2$ on the diagonal and $-\sqrt{\mu_j}$ between $w$ and $wj$. So $2H-2e$ is positive definite. The same holds for its restriction to $\mathcal W_{L-x}$ for $0\le x\le L$. Let $g(x)>0$ be the entry at $(\Ann,\Ann)$ of the inverse of this restriction. If we remove $\Ann$ from $\mathcal W_{L-x}$, the rest falls into the sets $j\,\mathcal W_{L-x-c_j}$ with $c_j\le L-x$. The Schur complement then says that $g$ solves~\eqref{eq:rec}. The entry of the inverse does not increase when a positive definite matrix is restricted to fewer coordinates, so $g$ is nonincreasing.
+\end{proof}
+
+\begin{lem}\label{lem:simple}
+We have $\Lambda(L)\ge\frac12\sum_{c_j>L}\mu_j$.
+\end{lem}
+
+\begin{proof}
+Take $g=1$ in Lemma~\ref{lem:super}.
+\end{proof}
+
+\begin{lem}\label{lem:root}
+Let $\Lambda=\Lambda(L)\le\frac14$, $0<\varepsilon<1$ and $e=(1-\varepsilon)\Lambda$. Then $g_e\le1+8\sqrt\Lambda/\varepsilon$ on $[0,L]$.
+\end{lem}
+
+\begin{proof}
+It is enough to bound $g_e(0)$. As $H\ge\Lambda$, we have $2H-2e\ge\frac\varepsilon2(2H+2\Lambda)$: at $H=\Lambda$ both sides are $2\varepsilon\Lambda$, and the left side grows faster. Let $\delta_\Ann$ be the unit vector at $\Ann$ and $v=(2H+2\Lambda)^{-1}\delta_\Ann$. Then
+\[
+g_e(0)-g_{-\Lambda}(0)=2(e+\Lambda)\bigl\langle\delta_\Ann,(2H-2e)^{-1}(2H+2\Lambda)^{-1}\delta_\Ann\bigr\rangle\le\frac{8\Lambda}\varepsilon\|v\|^2 .
+\]
+Let $s=\sqrt\Lambda\le\frac12$. We have $g_{-\Lambda}\le1-s$. Indeed, if this holds at all points $x+c_j$, then
+\[
+\frac1{g_{-\Lambda}(x)}\ge2+2s^2-(1-s)=1+s+2s^2\ge1+s+\frac{s^2}{1-s}=\frac1{1-s} .
+\]
+By elimination $v(w)=\sqrt{\mu(w)}\prod g_{-\Lambda}(C(w'))$, where $w'$ runs over the prefixes of $w$, with $\Ann$ and $w$ included. The weights of the words of one length add up to at most $1$. So $\|v\|^2\le\sum_{l\ge0}(1-s)^{2l+2}\le1/s$, and $g_e(0)\le1+8\Lambda/(\varepsilon s)$.
+\end{proof}
+
+\begin{lem}\label{lem:longer}
+Let $\rho>0$ and $\varepsilon=17(1+\rho/c_1)\sqrt{\Lambda(L)}$. If $\varepsilon<1$, then $\Lambda(L+\rho)\ge(1-\varepsilon)\Lambda(L)$.
+\end{lem}
+
+\begin{proof}
+Let $\Lambda=\Lambda(L)$ and $e=(1-\varepsilon)\Lambda$. The function $g(x)=g_e(x-\rho)$ on $[\rho,L+\rho]$ solves~\eqref{eq:rec} with $L+\rho$ in place of $L$. By Lemma~\ref{lem:root} it is at most $1+d_0$ with $d_0=8\sqrt\Lambda/\varepsilon$. We continue the solution to $[0,\rho)$ in intervals of length $c_1$, going down. On each interval the values $g(x+c_j)$ are known from the earlier ones. If they are at most $1+d_{i-1}$, then $1/g(x)\ge1-2e-d_{i-1}$. So $g\le1+d_i$ on the $i$-th interval, with
+\[
+\frac1{d_i}=\frac1{d_{i-1}+2e}-1\ge\frac1{d_{i-1}}-\frac{2e}{d_{i-1}^2}-1\ge\frac1{d_{i-1}}-2 .
+\]
+In the last step we used $2e\le64\Lambda\le d_0^2\le d_{i-1}^2$. There are at most $1+\rho/c_1$ intervals, and $1/d_0=\frac{17}8(1+\rho/c_1)>2(1+\rho/c_1)$. So all $d_i$ are positive and finite, $g$ is a positive solution on $[0,L+\rho]$, and Lemma~\ref{lem:super} applies.
+\end{proof}
+
+\section{From trees to the walk}\label{sec:bounds}
+
+The upper bound holds for every $n$.
+
+\begin{lem}\label{lem:up}
+If $|\mathcal W_{L'}|\le n-1$, then $1-F^*(n)\le\Lambda(L')$.
+\end{lem}
+
+\begin{proof}
+Let $h$ attain the infimum in~\eqref{eq:Lam} for $L'$, with $\|h\|=1$. Let $W$ consist of $\Ann$ and the words $2v$ with $v\in\mathcal W_{L'}$. This is an admissible set with at most $n$ words. Let $f(\Ann)=0$ and $f(2v)=h(v)/\sqrt{\mu_2}$. Then $\sum\mu(w)f(w)^2=1$. In~\eqref{eq:dir} the pair $(\Ann,2)$ contributes $\frac12h(\Ann)^2$, the other pairs that begin at $\Ann$ contribute nothing, and the rest is the first sum in~\eqref{eq:energy}. So $1-Q_W=\mathcal E(h)=\Lambda(L')$.
+\end{proof}
+
+For the lower bound we start from the best function on the best tree and turn it into a function for the walk. It lives on about $n$ words, but some of them can have a size far above $\ln n$. We cut it into pieces on which it varies by a bounded factor. Then words of tiny weight can be dropped (Figure~\ref{fig:height}).
+
+\begin{figure}[tbp]
+\centering
+\input{figs/height.tex}
+\caption{Cutting a function $h$ at the heights $M_i$. The part between $M_1$ and $M_2$ lives on the pieces $B$ and $B'$ of the set where $h>M_1$. Each piece has a shortest word, $b$ or $b'$. The picture shows words on a line, while in the proof they form a tree.}
+\label{fig:height}
+\end{figure}
+
+\begin{lem}\label{lem:height}
+Let $\mu_1<1$, let $K\ge1$ be an integer, $R\ge1$, $r>0$ and $0<m_*<\frac14$ with $2/R+2m_*<1$. Let $\delta=Ke^{2R-r}/m_*<1$ and $C_1=2\sqrt{\mu_1}/(1-\sqrt{\mu_1})^2$. Then
+\[
+(1-\delta)\,\Lambda(\ln n+r)\le\frac{1+C_1/K}{1-2/R-2m_*}\,\bigl(1-F^*(n)\bigr)+\delta .
+\]
+\end{lem}
+
+\begin{proof}
+\emph{The loop.} Let $W$ and $a\ge0$ attain the maximum in Theorem~\ref{thm:exact}, and $f=a/\sqrt\mu$. Let $h(1^kw)=\mu_1^{-k/2}f(w)$ for $0\le k<K$ and $w\in W$, and $h=0$ on all other words. These words are different, since no word of $W$ begins with $1$, and there are at most $Kn$ of them. We have $\|h\|^2=K$. The sum of $\mu(wj)h(w)h(wj)$ over the pairs inside one copy of $W$ is $Q_W(a)-\sqrt{\mu_1}f(\Ann)^2$. The $K-1$ pairs $(1^k,1)$ contribute $\sqrt{\mu_1}f(\Ann)^2$ each. With~\eqref{eq:energy} and~\eqref{eq:rootsmall},
+\[
+\frac{\mathcal E(h)}{\|h\|^2}=1-F^*(n)+\frac{\sqrt{\mu_1}}Kf(\Ann)^2\le\Bigl(1+\frac{C_1}K\Bigr)\bigl(1-F^*(n)\bigr)=:q .
+\]
+
+\emph{The heights.} For $0\le\theta<R$ and $i\in\mathbb Z$ let $M_i=e^{\theta+iR}$\phantomsection\label{def:M} and $h_i=(\min(h,M_{i+1})-M_i)_+$. Then $\sum_ih_i=h$, and for each pair $(w,j)$ the differences $h_i(wj)-h_i(w)$ all have the same sign. So $\sum_i\mathcal E(h_i)\le\mathcal E(h)$. If $h(w)=M_ie^t$ with $0<t\le R$, then $h_i(w)^2=h(w)^2(1-e^{-t})^2\ge h(w)^2(1-2e^{-t})$. When $\theta$ is uniform on $[0,R)$, so is $t$, and the mean of $e^{-t}$ is at most $1/R$. So there is a $\theta$ with $\sum_i\|h_i\|^2\ge(1-2/R)\|h\|^2$. We fix it.
+
+\emph{The pieces.} The set where $h>M_i$ falls into pieces $B$\phantomsection\label{def:B} that are connected in the tree of all words. Each has a shortest word $b$, and all its words begin with $b$. Let $h_B(v)=h_i(bv)/M_i$ if $bv\in B$, and $h_B(v)=0$ otherwise. Then $0\le h_B\le e^R$. The pair that leads to $b$ contributes $\frac12\mu(b)h_i(b)^2$ to $\mathcal E(h_i)$, which corresponds to the term $\frac12h_B(\Ann)^2$ of $\mathcal E(h_B)$. Hence
+\[
+\mathcal E(h_i)=\sum_BM_i^2\mu(b)\,\mathcal E(h_B),\qquad\|h_i\|^2=\sum_BM_i^2\mu(b)\,\|h_B\|^2 .
+\]
+The pieces with $\|h_B\|^2<m_*$ contribute little to the mass, for all $i$ together at most
+\[
+m_*\sum_{i,B}M_i^2\mu(b)\le m_*\sum_w\mu(w)\sum_{i:\,M_i<h(w)}M_i^2\le\frac{m_*}{1-e^{-2R}}\|h\|^2\le2m_*\|h\|^2 .
+\]
+The remaining pieces have at least the part $1-2/R-2m_*$ of the mass $\|h\|^2$, and their energies add up to at most $q\|h\|^2$. So there is a piece $B$ with
+\[
+\|h_B\|^2\ge m_*,\qquad\frac{\mathcal E(h_B)}{\|h_B\|^2}\le\frac q{1-2/R-2m_*} .
+\]
+
+\emph{The cut.} Let $h'$ agree with $h_B$ on $\mathcal W_{L+r}$, $L=\ln n$, and vanish elsewhere. A word with $C(v)>L+r$ has $\mu(v)<e^{-r}/n$, and $h_B$ is positive on at most $Kn$ words. So $\|h_B\|^2-\|h'\|^2\le Ke^{2R-r}\le\delta\|h_B\|^2$. The energy changes only through the pairs $(v,j)$ with $C(vj)>L+r$ and $h_B(vj)>0$. A pair with $C(v)>L+r$ too no longer contributes. If $C(v)\le L+r$, then $(h_B(vj)-h_B(v))^2$ is replaced by $h_B(v)^2$, which is larger by at most $2h_B(v)h_B(vj)\le2e^{2R}$. So $\mathcal E(h')\le\mathcal E(h_B)+Ke^{2R-r}\le\mathcal E(h_B)+\delta\|h_B\|^2$. With $\Lambda(L+r)\|h'\|^2\le\mathcal E(h')$ this gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:walk}]
+Let $L=\ln n$. First we show that $\Lambda(L)\to0$. Let $k\ge1$, and let $h(w)=\sin(\pi(|w|+1)/(k+1))$ for the words with $C(w)\le L$ and length $|w|<k$, and $h=0$ otherwise. Let $p$ be the probability that $C(j_1\cdots j_k)>L$. The sine alone has the energy $(1-\cos\frac\pi{k+1})\frac{k+1}2$ and the mass $\frac{k+1}2$. The first step beyond $L$ costs at most $\frac12$. So
+\[
+\Lambda(L)\le\frac1{1-p}\Bigl[1-\cos\frac\pi{k+1}+\frac p{k+1}\Bigr] .
+\]
+For fixed $k$ we have $p\to0$ as $L\to\infty$. Now let $k\to\infty$.
+
+Write $\Lambda=\Lambda(L)$. The constants $C$ below depend only on $\mu_1$, and $L$ is large.
+
+\emph{The upper bound.} Let $\rho=\ln(4+4/c_1)$. By~\eqref{eq:count} the set $\mathcal W_{L-\rho}$\phantomsection\label{def:Wrho} has at most $n/2\le n-1$ words. So Lemma~\ref{lem:up} gives $1-F^*(n)\le\Lambda(L-\rho)$. By Lemma~\ref{lem:longer}, used from $L-\rho$ to $L$, we have $\Lambda\ge(1-C\sqrt{\Lambda(L-\rho)})\,\Lambda(L-\rho)$. So $\Lambda(L-\rho)\le2\Lambda$, and then $\Lambda(L-\rho)\le(1+C\sqrt\Lambda)\Lambda$ with another $C$.
+
+\emph{The lower bound.} In Lemma~\ref{lem:height} let $R=\ln(1/\Lambda)$, $K=\lceil R\rceil$, $m_*=1/R$ and $r=4R$. Then $\delta\le2R^2e^{-2R}=2R^2\Lambda^2\le\Lambda/R$. By Lemma~\ref{lem:longer}, $\Lambda(L+r)\ge(1-CR\sqrt\Lambda)\Lambda\ge(1-1/R)\Lambda$. So Lemma~\ref{lem:height} gives
+\[
+\Bigl(1-\frac3R\Bigr)\Lambda\le(1-\delta)\Lambda(L+r)-\delta\le\frac{1+C_1/R}{1-4/R}\,\bigl(1-F^*(n)\bigr) ,
+\]
+which is the lower bound in~\eqref{eq:walk}.
+\end{proof}
+
+\section{Finite rank}\label{sec:finite}
+
+\subsection*{A recursion in the number of words}
+Let $X$ be a finite set of words that contains the prefixes of all its words. Words in $X$ may begin with $1$. Let $0\le e<1$, and consider the symmetric matrix on $X$ with the entries $2-2e$ on the diagonal and $-\sqrt{\mu_j}$ between $w$ and $wj$. Let $\hat g_e(n)$\phantomsection\label{def:Ge} be the largest entry at $(\Ann,\Ann)$ of the inverse of this matrix, over the sets $X$ with at most $n$ words. If one of these matrices is not positive definite, let $\hat g_e(n)=\infty$. Let $\hat g_e(0)=0$. Then $\hat g_e(n)$ is nondecreasing in $n$.
+
+\begin{prop}\label{prop:rec}
+Let $n\ge1$ and $0\le e<1$, and let $\hat g_e(n-1)<\infty$. Then
+\begin{equation}\label{eq:rec2}
+\frac1{\hat g_e(n)}=2-2e-\max\Bigl\{\sum_j\mu_j\,\hat g_e(n_j):\ n_1+n_2+\cdots=n-1\Bigr\}
+\end{equation}
+if the right side is positive, and otherwise $\hat g_e(n)=\infty$. We have $1-F^*(n)>e$ if and only if $\hat g_e(n-1)<\infty$ and
+\begin{equation}\label{eq:root2}
+2-2e-2\sqrt{\mu_1}>\max\Bigl\{\sum_{j\ge2}\mu_j\,\hat g_e(n_j):\ n_2+n_3+\cdots=n-1\Bigr\} .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+If we remove $\Ann$ from $X$, the rest falls into sets $jX_j$, where the $X_j$ are empty or sets of the same kind, and they can be chosen independently. Let $g_X$ be the entry at $(\Ann,\Ann)$ of the inverse, with $g_X=0$ for the empty set. By the Schur complement the matrix of $X$ is positive definite if and only if those of the $X_j$ are and
+\[
+\frac1{g_X}=2-2e-\sum_j\mu_jg_{X_j}
+\]
+is positive. This gives~\eqref{eq:rec2}. The maxima are attained: since $\mu_j$ decreases in $j$ and $\hat g_e(n)$ increases in $n$, it is enough to take $n_1\ge n_2\ge\cdots$, which leaves finitely many choices.
+
+By Theorem~\ref{thm:exact}, $1-F^*(n)>e$ means that the matrix of the form $2(1-e)\sum_wa(w)^2-2Q_W(a)$ is positive definite for all admissible $W$ with at most $n$ words. Its entry at $(\Ann,\Ann)$ is $2-2e-2\sqrt{\mu_1}$, the other entries are as above, and no word of $W$ begins with $1$. If $\hat g_e(n-1)<\infty$, the same argument gives~\eqref{eq:root2}. If the matrix of some $X$ with at most $n-1$ words is not positive definite, then neither is that of $W=\{\Ann\}\cup2X$, and $1-F^*(n)\le e$.
+\end{proof}
+
+For a target of rank $k$ this computes $F^*(n)$ with about $kn^2$ operations for each step of a bisection in $e$. The number of trees grows exponentially in $n$.
+
+\subsection*{A function of the number of words}
+We prove Theorem~\ref{thm:finite}. Let the target have finite rank, let $c_*$\phantomsection\label{def:cst} be the largest of the sizes $c_j$, and $\Sigma_2=\sum_j\mu_jc_j^2$. The constants $C$ below depend only on the target. Let $C_2\ge1$ and $0<z_1<\frac12$ be two more numbers that depend only on the target. We choose $C_2$ first, and then $z_1$ small enough for all that follows. In particular $C_2z_1\le1$. Let $0<e\le z_1^2$, and let $z(t)$ be the solution of
+\begin{equation}\label{eq:ode}
+S\,z'=P-z^3+\frac{\Sigma_2}{S^2}\,zP+C_2P^2,\qquad P=z^2+2e,\qquad z(-c_*)=-z_1 ,
+\end{equation}
+up to the time $t_1$ at which $z=z_1$. Without the last three terms of the right side $z$ would be a multiple of a tangent. Where $|z|\le2z_1$, the right side lies between $\frac12P$ and $2P$. So $z$ increases, and
+\begin{equation}\label{eq:deriv}
+z''=\frac{2zP}{S^2}+O(P^2),\qquad z'''=O(P^2),\qquad|z''|\le CP^{3/2}\le\tfrac12z' .
+\end{equation}
+The constants $C$ and those in $O(\cdot)$ do not depend on $C_2$, because $C_2|z|\le2$. On an interval of length $c_*$ the numbers $P$ and $z'$ change at most by a factor $2$. With $\sum_j\mu_jc_j=S$ we get
+\begin{equation}\label{eq:taylor}
+\sum_j\mu_jz(t-c_j)=z-Sz'+\frac{\Sigma_2}{S^2}\,zP+O(P^2)=z-P+z^3-C_2P^2+O(P^2) ,
+\end{equation}
+where $z$, $z'$ and $P$ on the right are taken at $t$.
+
+\emph{The time $t_1$.} Write the right side of~\eqref{eq:ode} as $P(1+\zeta)$ with $\zeta=\Sigma_2z/S^2-z^3/P+C_2P$. We have $|\zeta|\le\frac12$ and $1/(1+\zeta)\ge1-\zeta$. The first two terms of $\zeta$ are odd functions of $z$, and $P$ is even. So their integrals vanish, and
+\begin{equation}\label{eq:length}
+\begin{aligned}
+t_1+c_*=\int_{-z_1}^{z_1}\frac{S\,dz}{P(1+\zeta)}&\ge\int_{-z_1}^{z_1}\frac{S\,dz}{z^2+2e}-2SC_2z_1\\
+&\ge\frac{\pi S}{\sqrt{2e}}-\frac{2S}{z_1}-2SC_2z_1 .
+\end{aligned}
+\end{equation}
+
+\begin{lem}\label{lem:split}
+Let $n\ge1$ be an integer with $t=\ln n\le t_1$, and let $n_j\ge0$ be integers with $\sum_jn_j\le n-1$. Let $z_{(j)}=z(\ln n_j)$ if $n_j\ge1$, and $z_{(j)}=-1$ if $n_j=0$. Then
+\[
+\sum_j\mu_jz_{(j)}\le\sum_j\mu_jz(t-c_j)+CP(t)^2 .
+\]
+\end{lem}
+
+\begin{proof}
+Let $\bar z(x)=z(\ln x)$ for $e^{-c_*}\le x\le n$. By~\eqref{eq:deriv}, $x^2\bar z''(x)=(z''-z')(\ln x)\le-\frac12z'(\ln x)$, so $\bar z$ is concave. Let $x_j=\mu_jn$ and $y_j=n_j/x_j-1$. We claim that
+\begin{equation}\label{eq:gap}
+z_{(j)}\le z(t-c_j)+z'(t-c_j)\,y_j-\frac{z'(t)}C\,y_j^2 .
+\end{equation}
+The first two terms on the right are the value at $n_j$ of the tangent of $\bar z$ at $x_j$. If $n_j\ge1$ and $n_j\ge x_j/2$, then~\eqref{eq:gap} is Taylor's formula, because $x_j$ and $n_j$ are at most $n=x_j/\mu_j$ and $z'$ changes only by a bounded factor between $t-c_*-\ln2$ and $t$. If $1\le n_j<x_j/2$, then the distance between the tangent and $\bar z$ is larger at $n_j$ than at $x_j/2$, and $y_j^2\le1$. If $n_j=0$, then the left side is $-1$, while the right side is at least $-\frac12$, since $z_1$ is small.
+
+We have $\sum_j\mu_jy_j=\sum_jn_j/n-1<0$. So we may subtract $z'(t)$ from the factors $z'(t-c_j)$, and
+\[
+\sum_j\mu_jz'(t-c_j)\,y_j\le\sum_j\mu_j\bigl(z'(t-c_j)-z'(t)\bigr)y_j\le CP(t)^{3/2}\sum_j\mu_j|y_j| .
+\]
+Finally $CP^{3/2}|y|-z'y^2/C\le C'P^3/z'\le C''P^2$ at the time $t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}, lower bound]
+Let $n\ge1$ with $t=\ln n\le t_1$, and let the $n_j$ be as in Lemma~\ref{lem:split}. We have $1/(1+z)=1-z+z^2-z^3+O(P^2)$. With~\eqref{eq:taylor} and Lemma~\ref{lem:split},
+\[
+\frac1{1+z(t)}+\sum_j\mu_j(1+z_{(j)})\le2+z^2-P+(C-C_2)P^2=2-2e+(C-C_2)P^2 .
+\]
+We choose $C_2=C$. Then the left side is at most $2-2e$. By induction on $n$, \eqref{eq:rec2} gives $\hat g_e(n)\le1+z(\ln n)\le1+z_1$ for all $n\le e^{t_1}$. Here $n_j=0$ corresponds to $\hat g_e(0)=0=1+z_{(j)}$.
+
+So for $\ln n\le t_1$ the right side of~\eqref{eq:root2} is at most $(1-\mu_1)(1+z_1)$. Since $2\sqrt{\mu_1}+1-\mu_1=2-(1-\sqrt{\mu_1})^2$, the condition~\eqref{eq:root2} holds if $z_1$ is small, and so $1-F^*(n)>e$. By~\eqref{eq:length} there is a $C$ such that $\ln n\le t_1$ for $e=\pi^2S^2/(2(\ln n+C)^2)$. If $C$ is large enough, then also $e\le z_1^2$ for every $n\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}, upper bound]
+In the proof of Theorem~\ref{thm:walk} we saw that $1-F^*(n)\le\Lambda(\ln n-\rho)$ with $\rho=\ln(4+4/c_1)$, for all large $n$. So it is enough to show that $e<\Lambda(L)$ implies $L\le\pi S/\sqrt{2e}+C$ if $e$ is small. Let $e<\Lambda(L)$, and let $g(t)=g_e(L-t)$ for $0\le t\le L$, with $g_e$ from Lemma~\ref{lem:super}. Then $g$ is positive and nondecreasing, and
+\begin{equation}\label{eq:recup}
+\frac1{g(t)}=2-2e-\sum_{c_j\le t}\mu_jg(t-c_j) .
+\end{equation}
+For fixed $t$ the solution increases with $e$. For $e=0$ it exists for all $t$, it is at most $1$ and nondecreasing, and its limit $g_*$ satisfies $1/g_*=2-g_*$. So $g_*=1$, and there is a $t_0$ that depends only on the target and on $z_1$ such that $g\ge1-z_1$ on $[t_0,L]$.
+
+Let $z$ solve~\eqref{eq:ode} with $-C_2$ in place of $C_2$ and with $z(t_0+c_*)=-z_1$. Then $g\ge1+z$ on $[t_0,t_0+c_*]$, because $z\le-z_1$ there. Let $t\ge t_0+c_*$ with $z(t)\le z_1$. If $g\ge1+z$ at the points $t-c_j$, then~\eqref{eq:taylor}, with $-C_2$ in place of $C_2$, gives
+\begin{align*}
+\frac1{g(t)}&\le1-2e-z+P-z^3-(C_2-C)P^2\\
+&=1-z+z^2-z^3-(C_2-C)P^2\le\frac1{1+z(t)}
+\end{align*}
+for $C_2\ge C$, since $1/(1+z)\ge1-z+z^2-z^3$. So $g\ge1+z$ up to the time at which $z=z_1$. We bound this time as in~\eqref{eq:length}, now with $1/(1+\zeta)\le1-\zeta+2\zeta^2$. Since $\zeta^2\le CP$, it is at most $\pi S/\sqrt{2e}+C$. If $L$ is larger, then from this time on $g=1+x$ with $x\ge z_1$, and~\eqref{eq:recup} gives $g(t)\ge1/(1-2e-x(t-c_*))$. So $x(t)\ge x(t-c_*)+x(t-c_*)^2$, and after at most $1/z_1^2+1$ intervals of length $c_*$ we have $x\ge1$. After one more interval $g$ could not be positive. Hence $L\le\pi S/\sqrt{2e}+C$.
+\end{proof}
+
+\section{The ground state}\label{sec:state}
+
+We need bounds on the ground state of~\eqref{eq:H} that hold for every target with $S<\infty$ and depend only on the eigenvalue. Let $V\ge0$ be a bounded and nondecreasing function on $(0,Y)$, and let $\psi>0$ be the ground state\phantomsection\label{def:psi},
+\[
+-S^2\psi''+V\psi=\lambda\psi,\qquad\psi(0)=\psi(Y)=0,\qquad\int\psi^2=1 .
+\]
+For $V(x)=T(Y-x)$ the eigenvalue is $\lambda=E(Y)$. Let $\bar\psi=\max\psi$. That ground states in convex potentials are log-concave is a theorem of Brascamp and Lieb~\cite{BL76}. On an interval the potential only has to be monotone.
+
+\begin{lem}\label{lem:gs}
+The function $\psi$ is log-concave, and
+\[
+|\psi'|\le\frac{\sqrt\lambda}S\,\bar\psi,\qquad\bar\psi^2\le\frac{\sqrt\lambda}S,\qquad\bar\psi\int\psi\le2 .
+\]
+For $\alpha>0$ we have $\int(\psi-\alpha)_+^2\ge1-6\alpha/\bar\psi$.
+\end{lem}
+
+\begin{proof}
+Let $G=\psi'/\psi$ and $y=-G'=G^2-(V-\lambda)/S^2$. Near $Y$ we have $G\to-\infty$ and so $y>0$. From $dy=-2Gy\,dx-dV/S^2$ and $dV\ge0$ we see that, going to the left, $y$ solves a linear equation to which the measure $dV/S^2$ is added. So $y>0$ everywhere, and $\psi$ is log-concave.
+
+Let $\psi(x_*)=\bar\psi$. On $(0,x_*)$ we have $V\le\lambda$. Otherwise $\psi$ would be convex from some point $x<x_*$ on, with $\psi'(x)\ge0$, and could not vanish at $Y$. The function $Q=S^2\psi'^2+(\lambda-V)\psi^2$ satisfies $dQ=-\psi^2\,dV\le0$. So on $(0,x_*)$ we have $S^2\psi'^2\le Q(0+)$, and
+\[
+Q(0+)=Q(x_*+)+\int_{(0,x_*]}\psi^2\,dV\le\bigl(\lambda-V(x_*+)\bigr)\bar\psi^2+V(x_*+)\,\bar\psi^2=\lambda\bar\psi^2 .
+\]
+To the right of $x_*$ we have $Q\le Q(x_*+)\le\lambda\bar\psi^2$, which bounds $S^2\psi'^2$ as long as $V\le\lambda$. Where $V>\lambda$ the function $\psi$ is convex and decreasing, so $|\psi'|$ decreases. This is the first bound.
+
+Since $\psi^2(x)$ is the integral of $2\psi\psi'$ over $(0,x)$ and of $-2\psi\psi'$ over $(x,Y)$, we have $\bar\psi^2\le\int|\psi\psi'|\le(\int\psi'^2)^{1/2}\le\sqrt\lambda/S$. Write $\psi=\bar\psi e^{-\zeta}$ with $\zeta$ convex and $\zeta(x_*)=0$. Then $2\zeta(x_*+s)\le\zeta(x_*+2s)$, with $\zeta=\infty$ outside the interval. Therefore $\int e^{-2\zeta}\ge\frac12\int e^{-\zeta}$, which is $\bar\psi\int\psi\le2\int\psi^2=2$. Finally $\int_{\psi>\alpha}(\psi-\alpha)^2\ge\int_{\psi>\alpha}\psi^2-2\alpha\int\psi\ge1-3\alpha\int\psi$.
+\end{proof}
+
+The next lemma says that $E$ changes little if the interval is shortened by a small part of $S/\sqrt E$, wherever the steps of $T$ are.
+
+\begin{lem}\label{lem:stable}
+If $0<\eta<\frac16$ and $0<\rho\le\eta S/\sqrt{E(Y)}$, then $E(Y-\rho)\le E(Y)/(1-6\eta)$.
+\end{lem}
+
+\begin{proof}
+Let $V(x)=T(Y-x)$ and $\lambda=E(Y)$. By Lemma~\ref{lem:gs} we have $\psi(x)\le x\bar\psi\sqrt\lambda/S$. So $x_*\ge S/\sqrt\lambda>\rho$ and $\alpha:=\psi(\rho)\le\eta\bar\psi$\phantomsection\label{def:alpha}. The function $(\psi-\alpha)_+$ vanishes on $(0,\rho)$, its energy is at most that of $\psi$, and its norm is bounded below by Lemma~\ref{lem:gs}. In the variable $t=Y-x$ it lives on $(0,Y-\rho)$.
+\end{proof}
+
+\begin{lem}\label{lem:values}
+In cases (a) and (b) of Corollary~\ref{cor:main} we have $E(L)\sim S^2j_\nu^2/L^2$, with $\kappa=0$ in case (a). In case (c) with $S<\infty$ we have $E(L)\sim T(L)$.
+\end{lem}
+
+\begin{proof}
+In case (c), $E(L)\ge T(L)$ since $T$ decreases. For $0<\delta<1$ a test function on $((1-\delta)L,L)$ gives $E(L)\le T((1-\delta)L)+\pi^2S^2/(\delta L)^2=(1+O(\delta)+o(1))T(L)$.
+
+In cases (a) and (b) let first $0<\kappa_1<\kappa$. There is a $t_0$ with $T(t)\ge\kappa_1/(t+t_0)^2$ for all $t>0$. So $E(L)$ is at least the lowest eigenvalue of $-S^2d^2/dt^2+\kappa_1/t^2$ on $(t_0,L+t_0)$. On the larger interval $(0,L+t_0)$ the eigenvalue is not larger. There the ground state is $\sqrt t\,J_{\nu_1}(j_{\nu_1}t/(L+t_0))$ and the eigenvalue is $S^2j_{\nu_1}^2/(L+t_0)^2$, with $\nu_1^2=\frac14+\kappa_1/S^2$. If $\kappa=0$ use $T\ge0$. For the other direction let $g$ be smooth with compact support in $(0,1)$ and $\int g^2=1$, and take $g(t/L)$ as test function. On the support of $g$ we have $L^2T(Ly)\to\kappa/y^2$ uniformly, so
+\[
+\limsup_{L\to\infty}L^2E(L)\le S^2\int_0^1g'^2+\kappa\int_0^1\frac{g(y)^2}{y^2}\,dy .
+\]
+By Hardy's inequality~\cite[Theorem 327]{HLP52} the second term is at most $4\kappa\int g'^2$. So the right side is continuous on $H^1_0(0,1)$, where the functions $g$ that we admit are dense, and its infimum is the lowest eigenvalue $S^2j_\nu^2$.
+\end{proof}
+
+Since $S<\infty$ we have $uT(u)\to0$, and a test function on $(L/2,L)$ gives $E(L)=o(1/L)$. On the other hand $E(L)\ge\pi^2S^2/L^2$. In Section~\ref{sec:upper} we write
+\begin{equation}\label{eq:ell}
+\ell=\frac S{\sqrt{E(L)}},\qquad\text{so that}\qquad\sqrt L\ll\ell\le\frac L\pi .
+\end{equation}
+This is the length on which the best amplitude changes. If $T$ is heavy, it is much shorter than $L$.
+
+\section{The walk costs at least half the ground state energy}\label{sec:lower}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cont}(i)]
+Let $0<\varepsilon<\frac1{10}$. We choose a letter size $A$ with $S_A:=\sum_{c_j\le A}\mu_jc_j\ge(1-\varepsilon)S$\phantomsection\label{def:SA}. Then $\tau:=T(A)>0$. Let
+\[
+\sigma=\frac{1-\varepsilon}{1+2\varepsilon}\,S_A,\qquad s^2=\sigma S_A .
+\]
+Let $\rho>A$ be a number that depends on $\varepsilon$, $A$ and the target, but not on $L$, and $Y=L+2\rho$. Let $\psi>0$ be the ground state of
+\[
+-s^2\frac{d^2}{dx^2}+(1-\varepsilon)\,T(Y-x)\qquad\text{on }(0,Y)
+\]
+with eigenvalue $\lambda$, and $G=\psi'/\psi$\phantomsection\label{def:G}. Lemma~\ref{lem:gs} holds with $s$ in place of $S$. So $G$ is nonincreasing.
+
+\emph{The function $G$ is small away from the ends.} We claim that on $[\rho,Y-\rho]$
+\begin{equation}\label{eq:Gsmall}
+|G|\le D:=\max\Bigl(\frac4\rho,\ \frac1s\sqrt{2T(\rho/2)}\Bigr) .
+\end{equation}
+To the left of its maximum $\psi$ is concave, so $G(x)\le1/x$. This is the upper bound. For the lower bound let $P=-G$. Then $P'=P^2+(\lambda-(1-\varepsilon)T(Y-x))/s^2$. Let $x_0\le Y-\rho$\phantomsection\label{def:x0}, and suppose that $P(x_0)>0$ and $P(x_0)^2\ge2T(\rho/2)/s^2$. On $[x_0,x_0+\rho/2]$ we have $Y-x\ge\rho/2$, so $P'\ge P^2-T(\rho/2)/s^2\ge\frac12P^2$ there, and $P$ increases. A solution of this inequality blows up before $x_0+2/P(x_0)$. As $P$ is finite up to $x_0+\rho/2<Y$, we get $P(x_0)\le4/\rho$.
+
+Since $T(\rho/2)\to0$ as $\rho\to\infty$, we can fix $\rho$ so large that
+\begin{equation}\label{eq:rho}
+\sigma D\le\varepsilon,\qquad2AD\le\varepsilon,\qquad2\sigma^2D^2\le\tfrac14\tau .
+\end{equation}
+
+\emph{The test function.} Let $g(x)=1+\sigma G(x+\rho)$ for $0\le x\le L$. This is positive. We show that for large $L$
+\begin{equation}\label{eq:B}
+B(x):=2-\sum_{c_j\le L-x}\mu_jg(x+c_j)-\frac1{g(x)}\ge(1-\varepsilon)\lambda .
+\end{equation}
+Write $x'=x+\rho$, $G=G(x')$ and $T_>=\sum_{c_j>L-x}\mu_j$. Since $\sigma|G|\le\varepsilon<\frac1{10}$, we have $1/g(x)\le1-\sigma G+(1+2\varepsilon)\sigma^2G^2$. So
+\begin{equation}\label{eq:B2}
+B(x)\ge T_>(1+\sigma G)+\sigma\sum_{c_j\le L-x}\mu_j\bigl(G(x')-G(x'+c_j)\bigr)-(1+2\varepsilon)\sigma^2G^2 ,
+\end{equation}
+and the terms of the sum are nonnegative.
+
+If $L-x<A$, then $T_>\ge T(A)=\tau$. By~\eqref{eq:rho} we get $B(x)\ge\frac12\tau-\frac14\tau$. This is more than $\lambda$ for large $L$, because $\lambda\to0$.
+
+Let $L-x\ge A$ and $0\le t\le A$. Then $Y-x'-t=L-x+\rho-t>L-x$, so $T(Y-x'-t)\le T_>$. The equation for $\psi$ gives
+\[
+-G'(x'+t)\ge G(x'+t)^2+\frac{\lambda-(1-\varepsilon)T_>}{s^2} .
+\]
+Let $N(t)=G(x'+t)^2+\lambda/s^2$. As $0\le-G'(x'+t)\le N(t)$, we have $|N'|\le2D N$. So $N(t)\ge e^{-2AD}N(0)\ge(1-\varepsilon)N(0)$, and
+\[
+-G'(x'+t)\ge(1-\varepsilon)\Bigl[G^2+\frac{\lambda-T_>}{s^2}\Bigr],\qquad0\le t\le A .
+\]
+We integrate this over $0\le t\le c_j$ and keep only the letters with $c_j\le A$ in~\eqref{eq:B2}. With $\sigma S_A=s^2$ this gives
+\[
+B(x)\ge T_>(\varepsilon+\sigma G)+(1-\varepsilon)\lambda+\bigl[(1-\varepsilon)s^2-(1+2\varepsilon)\sigma^2\bigr]G^2 .
+\]
+The bracket is $0$ by the choice of $\sigma$, and $\sigma|G|\le\varepsilon$. This proves~\eqref{eq:B}.
+
+\emph{The result.} By Lemma~\ref{lem:super}, $\Lambda(L)\ge\frac12(1-\varepsilon)\lambda$. Since $s^2\ge(1-5\varepsilon)S^2$, we have $\lambda\ge(1-5\varepsilon)E(L+2\rho)$. By Lemma~\ref{lem:stable}, $E(L+2\rho)\ge(1-o(1))E(L)$, because $\rho$ is fixed and $E(L)\to0$. Now let $L\to\infty$ and then $\varepsilon\to0$.
+\end{proof}
+
+\section{Test functions for the walk}\label{sec:upper}
+
+For the upper bounds on $\Lambda(L)$ we need functions $h$ of words that vanish outside $\mathcal W_L$. They will depend on the length of the word and on its large letters. A letter\phantomsection\label{def:large} is \emph{large} if its size exceeds $\beta\ell$ in the proof of Theorem~\ref{thm:cont}(ii), and $\beta L$ in the proof of Corollary~\ref{cor:main}(c). The number $\beta$ is fixed in each proof. Let $s_l$ be the sum of the sizes of those among $j_1,\dots,j_l$ that are not large.
+
+\begin{lem}\label{lem:small}
+Let $c$ be the size of a letter, $y>0$, $c'=c$ if $c\le y$ and $c'=0$ otherwise. Let $s_l$ be the sum of $c'$ over the first $l$ of a sequence of independent letters. For $K\ge1$ and $z>0$
+\[
+\PP\Bigl(\max_{l\le K}(s_l-l\,\E c')>z\Bigr)\le\Bigl(\frac{eK\,\E c'^2}{yz}\Bigr)^{z/y}.
+\]
+\end{lem}
+
+\begin{proof}
+With Doob's inequality~\cite[Theorem 4.4.2]{Dur19} for the submartingale $e^{\alpha(s_l-l\E c')}$, $\alpha>0$, the bound on the moment generating function in Bennett's inequality~\cite[Theorem 2.9]{BLM13} gives the bound $\exp(-vy^{-2}[(1+b)\ln(1+b)-b])$ with $v=K\,\E c'^2$ and $b=yz/v$. The bracket is at least $b(\ln b-1)$.
+\end{proof}
+
+We also use that $\E c'\le S$ and $\E c'^2\le2\int_0^yu\,T(u)\,du$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cont}(ii)]
+The value $h(w)$ will be a function $g$ of the length of $w$, as long as there is no large letter. After a large letter it is lowered to $0$ slowly, so that a second large letter does not matter (Figure~\ref{fig:walk}). We count what this costs.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/walk.tex}
+\caption{Three sample paths of $C(j_1\cdots j_l)$ for the target with $T(c)=\min(1,1/c^2)$, $c=1,2,\dots$, and $L=120$, against the length $l$. The gray zone lies between $0.9L$ and $L$. Most paths follow the line $Sl$ (dashed). A few make one large jump. After a jump that ends below the gray zone, $h$ is lowered to $0$ slowly, and this costs little. At a jump into the gray zone or above it, $h$ drops to $0$ at once.}
+\label{fig:walk}
+\end{figure}
+
+\emph{The function $g$.} Write $E=E(L)$. Let $0<\eta<\frac1{60}$, $\Gamma\ge1$, $L'=L-3\eta\ell$ and $Y=\min(L',\Gamma\ell)$. Let $g\ge0$ be the ground state of
+\[
+-S^2\frac{d^2}{dx^2}+T(L'-x)\qquad\text{on }(0,Y),
+\]
+with $\int g^2=1$ and $g=0$ outside $(0,Y)$, and let $\lambda$ be its eigenvalue. We claim
+\begin{equation}\label{eq:lamup}
+\lambda\le\Bigl(\frac1{1-18\eta}+\frac{C_0}{\Gamma^2}\Bigr)E
+\end{equation}
+with an absolute constant $C_0$. By Lemma~\ref{lem:stable}, $E(L')\le E/(1-18\eta)$. This is the claim if $Y=L'$. Otherwise let $\psi$ be the ground state on $(0,L')$ with the same potential, and $\sum_m\chi_m^2=1$ a smooth partition into functions supported on intervals of length $\Gamma\ell$, with $\sum_m\chi_m'^2\le C_0(\Gamma\ell)^{-2}$. The energies of the functions $\chi_m\psi$ add up to $E(L')+S^2\int\psi^2\sum_m\chi_m'^2$. So for some $m$ the energy of $\chi_m\psi$ is at most $E(L')+C_0S^2(\Gamma\ell)^{-2}=E(L')+C_0\Gamma^{-2}E$ times its norm squared. Translate this function to the left end of the interval. The potential is nondecreasing in $x$, so the energy does not increase. This proves~\eqref{eq:lamup}. By Lemma~\ref{lem:gs}, if $\eta$ is small and $\Gamma$ is large,
+\begin{equation}\label{eq:gbounds}
+\max g\le2\ell^{-1/2},\qquad|g'|\le4\ell^{-3/2}.
+\end{equation}
+
+\emph{The function $h$.} Let $\beta=\eta/8$ and $\omega=T(\beta\ell)$. By hypothesis $\omega=o(\ell^{-4/3})$. Let\phantomsection\label{def:De} $\Delta=\lceil\ell^{2/3}\rceil$, $x_l=lS$ and $K=\lceil Y/S\rceil=O(\ell)$. Let $h(j_1\cdots j_l)=h_l=g(x_l)\,\theta_l\,I_l$ with
+\[
+I_l=\mathbf 1\bigl[s_m\le mS+\tfrac12\eta\ell\text{ for all }m\le l\bigr]
+\]
+and the following $\theta_l$. If none of the first $l$ letters is large, $\theta_l=1$. If exactly one is large, namely $j_{l_0}$ with the size $c$, and $x_{l_0}+c\le L-2\eta\ell$, then $\theta_l=(1-(l-l_0)/\Delta)_+$. In all other cases $\theta_l=0$. So after a large letter $h$ is lowered to $0$ in $\Delta$ steps, and it is $0$ at once if this letter leads close to the edge or if a second large letter comes.
+
+Suppose $h_l\ne0$. If none of the letters is large, then $C(j_1\cdots j_l)\le x_l+\frac12\eta\ell\le L-2\eta\ell$. If one is large, then $l-l_0<\Delta$ and $C(j_1\cdots j_l)\le x_{l_0}+\Delta S+c+\frac12\eta\ell\le L-\eta\ell$ for large $L$. So $h=0$ outside $\mathcal W_L$, and $h(\Ann)=g(0)=0$.
+
+\emph{The cost.} We estimate $\mathcal E(h)=\frac12\sum_l\E(h_{l+1}-h_l)^2$ in five parts, up to terms that are $o(\ell^{-2})$. The constants in $O(\cdot)$ depend on $S$, $\eta$ and $\Gamma$ only.
+
+(1) None of $j_1,\dots,j_{l+1}$ is large, and $I_{l+1}=1$. The difference is $g(x_{l+1})-g(x_l)$, and by the Cauchy--Schwarz inequality the sum is at most $\frac S2\int g'^2$.
+
+(2) The first large letter is $j_{l+1}$, with the size $c$, and $I_l=1$. If $x_{l+1}+c\le L-2\eta\ell$, the difference is $g(x_{l+1})-g(x_l)=O(\ell^{-3/2})$ by~\eqref{eq:gbounds}. The expected number of these $l$ is $O(\ell\omega)$, so they add up to $O(\ell\omega\ell^{-3})=o(\ell^{-2})$. Otherwise the difference is $-g(x_l)$. This has probability at most $T(L-2\eta\ell-x_{l+1})$, which is $o(\ell^{-4/3})$, since $x_l<Y\le L-3\eta\ell$ where $g(x_l)\ne0$. If $\eta\ell\ge S$, it is also at most $T(L'-x)$ for $x_l\le x\le x_{l+1}$, $x<L'$. The numbers $g(x_l)^2$ and $g(x)^2$ differ by $O(\ell^{-2})$. The expected number of these $l$ is $O(\ell\omega)$, so the differences add up to $O(\ell^{-2}\cdot\ell\omega)=o(\ell^{-2})$, and the terms add up to at most
+\[
+\frac1{2S}\int g(x)^2\,T(L'-x)\,dx+o(\ell^{-2}).
+\]
+
+(3) There is a large letter among $j_1,\dots,j_l$, but $j_{l+1}$ is not large, and $I_{l+1}=1$. The difference is zero unless the first large letter came at most $\Delta$ steps before, and it is $O(\ell^{-3/2}+\ell^{-1/2}\Delta^{-1})=O(\ell^{-7/6})$. The expected number of these $l$ is $O(\ell\omega\Delta)=o(\ell^{1/3})$. The sum is $o(\ell^{1/3-7/3})=o(\ell^{-2})$.
+
+(4) The letter $j_{l+1}$ is large and not the first large letter. The difference is zero unless the first one came at most $\Delta$ steps before. The expected number of these $l$ is $O(\ell\omega\cdot\Delta\omega)=o(\ell^{-1})$, and the difference is $O(\ell^{-1/2})$. The sum is $o(\ell^{-2})$.
+
+(5) $I_l=1$ and $I_{l+1}=0$. This happens at most once, and the difference is $O(\ell^{-1/2})$. We use Lemma~\ref{lem:small} with $y=\beta\ell$ and $z=\frac12\eta\ell=4y$. As $\E c'\le S$ and $\E c'^2\le2\int_0^{\beta\ell}uT(u)\,du=o(\ell^{2/3})$, the probability is at most $(o(\ell^{5/3})/\ell^2)^4=o(\ell^{-4/3})$. The contribution is $o(\ell^{-2})$.
+
+\emph{The result.} The probability that one of $j_1,\dots,j_K$ is large or that $I_K=0$ is $o(1)$. So $\|h\|^2\ge(1-o(1))\sum_{l\le K}g(x_l)^2=S^{-1}(1-o(1))$. Since $E=S^2\ell^{-2}$, we get
+\[
+\Lambda(L)\le\frac{\mathcal E(h)}{\|h\|^2}\le\frac{1+o(1)}2\Bigl[S^2\int g'^2+\int g(x)^2\,T(L'-x)\,dx\Bigr]+o(E),
+\]
+and the bracket is $\lambda$. Use~\eqref{eq:lamup}, and let $L\to\infty$, then $\eta\to0$ and $\Gamma\to\infty$. With part (i) this proves (ii).
+\end{proof}
+
+In cases (a) and (b) of Corollary~\ref{cor:main} we have $u^{4/3}T(u)\to0$ and $S<\infty$. So these cases follow from Theorem~\ref{thm:walk}, Theorem~\ref{thm:cont}(ii) and Lemma~\ref{lem:values}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}(c)]
+We show $\Lambda(L)\sim\frac12T(L)$. Then Theorem~\ref{thm:walk} gives the claim.
+
+By Lemma~\ref{lem:simple}, $\Lambda(L)\ge\frac12T((1+\delta)L)\sim\frac12(1+\delta)^{-a}T(L)$ for every $\delta>0$. This is the lower bound.
+
+For the upper bound let $0<\delta<\frac14$\phantomsection\label{def:edge} and $\beta=\delta/16$. Let $J_l$ be the sum of the sizes of the large letters among $j_1,\dots,j_l$. Let $\theta(x)=1$ for $x\le1-2\delta$ and $\theta(x)=0$ for $x\ge1-\delta$, and let $\theta$ be linear in between. Choose $\gamma=\gamma(L)\to\infty$ so slowly that $\gamma\le\ln L$, $\gamma T(L)^{1/2}\to0$ and $\gamma^2/(L^2T(L))\to0$. Let $K=\lceil\gamma T(L)^{-1/2}\rceil$ and
+\[
+h_l=\sin\Bigl(\frac{\pi l}K\Bigr)\,\theta\Bigl(\frac{J_l}L\Bigr)\,\mathbf 1\Bigl[s_m\le\frac{\delta L}2\text{ for all }m\le l\Bigr],\qquad0\le l\le K .
+\]
+Where $h_l\ne0$ we have $C(j_1\cdots j_l)\le(1-\delta/2)L$, so this is an admissible function for $\Lambda(L)$. Note that $KT(L)\sim\gamma T(L)^{1/2}\to0$ and $K^2T(L)\to\infty$. We show
+\begin{equation}\label{eq:c}
+\frac12\sum_l\E(h_{l+1}-h_l)^2\le\Bigl(\frac14(1-2\delta)^{-a}+o(1)\Bigr)KT(L).
+\end{equation}
+
+The change of the sine is at most $\pi/K$ at each step, and $K\cdot K^{-2}=o(KT(L))$. It remains to count the steps where $\theta$ or the indicator changes. The function $\theta$ changes only when a large letter arrives. The expected number of large letters among $j_1,\dots,j_{K+1}$ that are not the first one is $O((KT(\beta L))^2)=o(KT(L))$, and at each of them the difference is at most $1$. If the first large letter arrives at $l+1$ and $\theta$ changes, its size exceeds $(1-2\delta)L$. This has probability at most $T((1-2\delta)L)=(1+o(1))(1-2\delta)^{-a}T(L)$, the difference is at most $\sin(\pi l/K)+O(1/K)$, and $\sum_l\sin^2(\pi l/K)=K/2$. This gives the right side of~\eqref{eq:c}.
+
+For the indicator we use Lemma~\ref{lem:small} with $y=\beta L$ and $z=\delta L/4=4y$. First, $K\,\E c'=o(L)$. For $a>1$ this holds since $\E c'\le S<\infty$ and $K/L\to0$. For $a<1$ we have $\E c'\le\int_0^LT=O(LT(L))$ by Karamata's theorem~\cite[Theorem 1.5.11]{BGT87}, and $KT(L)\to0$. For $a=1$ we have $\int_0^LT\le L^{1/8}$ and $T(L)\ge L^{-9/8}$ for large $L$, so $K\,\E c'/L\le2\gamma L^{9/16+1/8-1}\to0$. So the probability that the indicator becomes $0$ is at most a constant times $(K\,\E c'^2/L^2)^4$. If $a<2$, then $\E c'^2=O(L^2T(L))$, and this is $O((KT(L))^4)=o(KT(L))$. If $a=2$, then $\E c'^2\le L^{1/8}$ for large $L$ and $T(L)\ge L^{-2}$. So it is at most $O((\gamma L^{-7/8})^4)$, while $KT(L)\ge\gamma L^{-1}$.
+
+The same estimates give $\|h\|^2=\frac K2(1+o(1))$. So $\Lambda(L)\le(1+o(1))\frac12(1-2\delta)^{-a}T(L)$. Let $\delta\to0$.
+\end{proof}
+
+\section{Several large letters}\label{sec:jumps}
+
+For $0<\omega<1$ and $k\ge1$ let $e_k(\omega)$\phantomsection\label{def:ek} be the supremum of the $e$ for which there are positive numbers $g_0,\dots,g_{k-1}$ with
+\begin{equation}\label{eq:gm}
+\frac1{g_m}+(1-\omega)\,g_m+\omega\,g_{m+1}\le2-2e,\qquad0\le m\le k-1,\qquad g_k:=0 .
+\end{equation}
+Here $m$ counts the large letters so far. After $k-1$ of them the next one is lost. For $k=1$ the best choice is $g_0=(1-\omega)^{-1/2}$, and $2e_1(\omega)=2-2\sqrt{1-\omega}=\omega+O(\omega^2)$.
+
+\begin{prop}\label{prop:jumps}
+Let $k\ge1$, $u>0$, $\omega=T(u)<1$ and $L<ku$. Then
+\begin{equation}\label{eq:jumps}
+\Lambda(L)\ge e_k(\omega)\ge\frac{3^{1-k}}2\,\omega^{2-2^{1-k}} .
+\end{equation}
+For fixed $k$ we have $e_k(\omega)\sim\frac12\omega^{2-2^{1-k}}$ as $\omega\to0$. The first bound is sharp. For the target with one letter of weight $1-\omega$ and $M$ equal letters of total weight $\omega$ and size $u=\ln(M/\omega)$ we have $\Lambda((k-\frac12)u)\to e_k(\omega)$ as $M\to\infty$.
+\end{prop}
+
+\begin{proof}
+\emph{The first bound.} Here a letter is large if its size is at least $u$. A word of $\mathcal W_L$ has at most $k-1$ large letters. Let $g_0,\dots,g_{k-1}$ satisfy~\eqref{eq:gm}, and let $g(w)=g_m$ if $w$ has $m$ large letters. If $w$ has $k-1$ of them, a further one leads out of $\mathcal W_L$. So the condition of Lemma~\ref{lem:super} follows from~\eqref{eq:gm}, and $\Lambda(L)\ge e$.
+
+\emph{The explicit bound.} Write $g_m=1-t_{k-m}$, so $t_0=1$. Then~\eqref{eq:gm} becomes
+\begin{equation}\label{eq:t}
+\frac{t_i^2}{1-t_i}+\omega t_i\le\omega t_{i-1}-2e,\qquad1\le i\le k .
+\end{equation}
+Let $t_i=3^{-i}\omega^{1-2^{-i}}$ for $i\le k-1$, $t_k=0$ and $2e=\omega t_{k-1}$. For $i=k$ the condition holds with equality. Let $1\le i\le k-1$. Then $t_i^2=3^{-i-1}\omega t_{i-1}$ and $t_i\le\frac13$, so the first term in~\eqref{eq:t} is at most $\frac16\omega t_{i-1}$. Since $t_i\le\frac13t_{i-1}$, we have $\omega t_i\le\frac13\omega t_{i-1}$ and $2e\le\omega t_i\le\frac13\omega t_{i-1}$. The three terms add up to at most $\frac56\omega t_{i-1}$. This proves~\eqref{eq:jumps}.
+
+\emph{Small $\omega$.} In the last argument we may replace $3^{-i}$ by $(1-\varepsilon)^i$. Then $t_i^2=(1-\varepsilon)^{i+1}\omega t_{i-1}$, and $t_i$, $\omega t_i/(\omega t_{i-1})$ and $2e/(\omega t_{i-1})$ for $i<k$ tend to $0$ as $\omega\to0$. So~\eqref{eq:t} holds for small $\omega$, and $2e_k(\omega)\ge(1-\varepsilon)^{k-1}\omega^{2-2^{1-k}}$. Conversely let $e>0$ and let~\eqref{eq:t} hold. The left side is at least $-\bigl(1-\sqrt{1-\omega}\bigr)^2\ge-\omega^2$ for all $t_i<1$, so $2e\le\omega t_{k-1}+\omega^2$. If $t_i>0$, then $t_i^2\le\omega t_{i-1}$. So $(t_i)_+^2\le\omega\,(t_{i-1})_+$ for $1\le i\le k-1$, and by induction $(t_i)_+\le\omega^{1-2^{-i}}$. Hence $2e\le\omega^{2-2^{1-k}}+\omega^2$.
+
+\emph{Sharpness.} Let $s=-\ln(1-\omega)$ be the size of the first letter and $L=(k-\frac12)u$. Suppose that $\Lambda(L)>e$ for a fixed $e$ and arbitrarily large $M$, and let $g_e$ be the solution of~\eqref{eq:rec}. It is nonincreasing by Lemma~\ref{lem:super}. By~\eqref{eq:rec} it is at most $2/(1-\omega)$ on $[s,L]$ and at least $\frac12$. For $0\le m\le k-1$ and $y$ in $[s,u/2-s)$ the point $y+mu$ allows exactly $k-1-m$ further large letters. The sums of the decrements $g_e(y+mu)-g_e(y+mu+s)$ over $y=s,2s,\dots$ are bounded, and there are about $u/(2s)$ terms. So there is a $y$ for which all $k$ decrements are $O(ks/u)$. As $M\to\infty$, along a subsequence $g_e(y+mu)\to g_m$ with $g_m\ge\frac12$, and~\eqref{eq:rec} becomes~\eqref{eq:gm} with equality. So $e\le e_k(\omega)$.
+\end{proof}
+
+For $k=2$ the loss is of order $\omega^{3/2}$ and not $\omega^2$, the probability of two large letters in a row. After the first large letter the function $h$ has to come down before the second one, and coming down costs energy. The best compromise takes about $\omega^{-1/2}$ steps. Figure~\ref{fig:jumps} shows how fast the limit is reached.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/jumps.tex}
+\caption{The ratio of $e_k(\omega)$ to its limit law $\frac12\omega^{2-2^{1-k}}$, for $k=1$ (thin dashed), $2$ (solid), $3$ (dashed) and $4$ (dotted).}
+\label{fig:jumps}
+\end{figure}
+
+The program \texttt{jumps\_check.py} tests the sharpness of Proposition~\ref{prop:jumps} on explicit states. For the target of the proposition with $M$ equal small letters it builds a state of rank $M^k$ whose $i$-th squared Schmidt coefficient is proportional to $1/i$ times a constant on each range $M^j\le i<M^{j+1}$, $j<k$, the constants chosen to minimize the leading terms of the error, and computes its error numerically. Figure~\ref{fig:scaling} shows this error divided by $\omega^{2-2^{1-k}}$. For $k=1$ it lies between $0.500$ and $0.502$. For $k=2$ it reaches $0.499$ at $\omega=10^{-5}$ when $\ln M=20000$. For $k=3$ it is $0.44$, $0.48$, $0.55$ and $0.82$ at $\omega=10^{-2},\dots,10^{-5}$ when $\ln M=20000$, and $33$ at $\omega=10^{-5}$ when $\ln M=200$: at fixed $\ln M$ the ratio rises as $\omega$ falls, so $M$ has to tend to infinity first, as in the proposition.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/scaling.tex}
+\caption{The error of explicit states of rank $M^k$ for the target of Proposition~\ref{prop:jumps}, divided by $\omega^{2-2^{1-k}}$, on a logarithmic scale. Circles: $k=1$. Squares: $k=2$. Triangles: $k=3$. Solid lines: $\ln M=20000$. Dashed lines: $\ln M=200$. The thin line is the limit $\frac12$ of $e_k(\omega)/\omega^{2-2^{1-k}}$.}
+\label{fig:scaling}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cont}(iii)]
+Let $\Omega\ge1$\phantomsection\label{def:Om} with $\Omega^{3/2}\ge384\,C$. Let $L_1<L_2<\cdots$ with $L_{i+1}\ge L_i^3$ and $\omega_i=\Omega L_i^{-4/3}$. Let $M_i$ be the least integer with $u_i:=\ln(M_i/\omega_i)\ge0.55\,L_i$. The target has two equal letters of total weight $1-\sum_i\omega_i$ and, for each $i$, $M_i$ equal letters of total weight $\omega_i$. These have the size $u_i$, and $u_i\le0.6\,L_i$ if $L_1$ is large. Let $L_1$ be so large, depending on $\Omega$, that also the following holds. The entropy is
+\[
+S=\Bigl(1-\sum_i\omega_i\Bigr)\ln\frac2{1-\sum_i\omega_i}+\sum_i\omega_iu_i\le1 ,
+\]
+since $\omega_iu_i\le\Omega L_i^{-1/3}$ and $\ln2<0.7$. For $u_{i-1}<u\le u_i$ we have $T(u)\le2\omega_i=O(u^{-4/3})$.
+
+Since $L_i<2u_i$ and $T(u_i)\ge\omega_i$, Proposition~\ref{prop:jumps} with $k=2$ gives $\Lambda(L_i)\ge\frac16\omega_i^{3/2}=\frac16\Omega^{3/2}L_i^{-2}$. On $(0.6L_i,L_i)$ we have $T\le2\omega_{i+1}\le2\Omega L_i^{-4}$. A sine on this interval gives
+\[
+E(L_i)\le\frac{\pi^2S^2}{0.16\,L_i^2}+2\Omega L_i^{-4}\le\frac{64}{L_i^2}
+\]
+for large $L_1$. So $\Lambda(L_i)/E(L_i)\ge\Omega^{3/2}/384\ge C$.
+\end{proof}
+
+\section{Numbers}\label{sec:num}
+
+\emph{Exact values for finite rank.} We computed $F^*(n)$ from Proposition~\ref{prop:rec} for four targets. Figure~\ref{fig:shift} shows the number $b(n)$\phantomsection\label{def:bn} defined by
+\begin{equation}\label{eq:shift}
+1-F^*(n)=\frac{\pi^2S^2}{2\,(\ln n+b(n))^2} .
+\end{equation}
+By Theorem~\ref{thm:finite} it is bounded. For $\mu=(\frac12,\frac12)$ it grows from $4.40$ at $n=2^{10}$ to $4.51$ at $n=2^{14}$, and the error at $n=2^{14}$ is $0.0117$. The leading term $\pi^2S^2/(2\ln^2n)$ is $0.0252$, more than twice as large. For the other targets $b(n)$ is larger and still grows at the largest sizes computed. So at these sizes the leading term alone is a poor estimate.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/shift.tex}
+\caption{The shift $b(n)$ of $\ln n$ in~\eqref{eq:shift}, against $\log_2n$, for the targets $(\frac12,\frac12)$ (solid), $(\frac7{10},\frac3{10})$ (dashed), $(\frac9{10},\frac1{10})$ (dotted) and $(\frac12,\frac3{10},\frac15)$ (dash-dotted, up to $n=2^{12}$). The values are computed at the powers of $2$ from the recursion in Proposition~\ref{prop:rec}.}
+\label{fig:shift}
+\end{figure}
+
+Why is the shift so large? A heuristic answer is that the loop holds the root only weakly. Let $f(w)=g(C(w))$ with a slowly varying $g$. In~\eqref{eq:dir} the root costs $\frac12(1-\sqrt{\mu_1})^2g(0)^2$, and only the part $1-\mu_1$ of the weight leaves the root by an edge. So the rest of the sum is about $\frac12(1-\mu_1)S\int g'^2$. The best $g$ then has $g(0)\approx\ell_0\,g'(0)$ instead of $g(0)=0$, with\phantomsection\label{def:ell0}
+\[
+\ell_0=\frac{(1-\mu_1)\,S}{(1-\sqrt{\mu_1})^2}=S\,\frac{1+\sqrt{\mu_1}}{1-\sqrt{\mu_1}} .
+\]
+Let $y=\sqrt{2(1-F^*(n))}/S$. A sine with this condition at $0$ gains the length $\arctan(\ell_0y)/y$, which tends to $\ell_0$ as $n\to\infty$. For the four targets $\ell_0$ is $4.04$, $6.87$, $12.3$ and $6.00$. What is left of $b(n)$ after subtracting $\arctan(\ell_0y)/y$ lies between $1.2$ and $2.5$ for all four targets and all the $n$ in Figure~\ref{fig:shift}.
+
+\emph{Two checks of Theorem~\ref{thm:exact} and a look at the best state.} The program \texttt{tree\_check.py} computes the best overlap for $n\le7$ with two letters and $n\le6$ with three letters in two ways: by an alternating iteration from $60$ random starts, and as the largest eigenvalue over all admissible sets with $n$ words. Figure~\ref{fig:treecheck} shows how many such sets there are, up to $728$, and how far apart the two numbers are, for five targets: at most $2.1\cdot10^{-15}$. The program \texttt{more\_checks.py} also writes the squared Schmidt coefficients $a(w)^2$ of the best state, the top eigenvector of the best tree, for $\mu=(\frac35,\frac25)$ and $n=10$, $20$ and $40$. Figure~\ref{fig:spectrum} plots them in decreasing order. For $n=40$ the largest is $0.479$, against $0.234$ for the profile $1/i$ of the state of van Dam and Hayden~\cite{vDH03}, and the smallest is $2.9\cdot10^{-4}$, against $5.8\cdot10^{-3}$.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/treecount.tex}
+
+\medskip
+\input{figs/treediff.tex}
+\caption{Top: the number of admissible sets with $n$ words, for two letters (solid) and for three letters (dash-dotted); it does not depend on the target. Bottom: the largest eigenvalue over these sets minus the best overlap found by iteration, in units of $10^{-15}$, for the targets $(\frac12,\frac12)$ (solid), $(\frac7{10},\frac3{10})$ (dashed), $(\frac9{10},\frac1{10})$ (dotted), $(\frac12,\frac3{10},\frac15)$ (dash-dotted) and $(\frac35,\frac3{10},\frac1{10})$ (thin dashed).}
+\label{fig:treecheck}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/spectrum.tex}
+\caption{The squared Schmidt coefficients $a(w)^2$ of the best state for $\mu=(\frac35,\frac25)$, in decreasing order against the rank $i$, both axes logarithmic, for $n=10$ (dotted), $20$ (dashed) and $40$ (solid). Thin line: the profile $1/(iH_{40})$, where $H_{40}=\sum_{i\le40}1/i$.}
+\label{fig:spectrum}
+\end{figure}
+
+\emph{The walk against the Schr\"odinger operator.} Figure~\ref{fig:ratio} compares $\Lambda(L)$, computed from~\eqref{eq:rec}, with $\frac12E(L)$ for letters of integer size and $T(c)=c^{-a}$. By Theorem~\ref{thm:cont}(ii) the ratio tends to $1$ for $a>\frac43$. At $L=10$ it is $0.24$, $0.42$ and $0.58$ for $a=\frac32$, $2$ and $3$. At $L=1280$ it is $0.927$, $0.989$ and $0.996$. So the convergence is slower for heavier tails, and in these examples the walk costs less than $\frac12E(L)$ at every size we computed.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/ratio.tex}
+\caption{The ratio $2\Lambda(L)/E(L)$ for letters of the sizes $c=1,2,\dots$ with $T(c)=c^{-a}$, for $a=\frac32$ (dotted), $2$ (dashed) and $3$ (solid). Thin line: the limit $1$.}
+\label{fig:ratio}
+\end{figure}
+
+\emph{The constant in case (b).} The leading order is approached slowly, so a test of the constant needs very large $n$. This is possible when the ranks are treated as real numbers. We describe a state by the density $m(t)$\phantomsection\label{def:m} of its weight over the level $t=-\ln p$, so that there are $e^tm(t)\,dt$ coefficients near the level $t$. The target has weight $T(c)-T(c+1)$ on equal letters of size $c=1,2,\dots$, with $T(c)=\min(1,1/c^2)$. So $\kappa=1$, $S=\pi^2/6$, $\nu=0.787$ and $j_\nu^2=12.55$, compared with $\pi^2=9.87$. The product has the density $\sum_c(T(c)-T(c+1))\,m(t-c)$, and the overlap is an integral over the common rank. The top of Figure~\ref{fig:num} shows the result for the shape~\eqref{eq:u} and for the sine that is best at finite rank, each with two free parameters for the ends of the interval.
+
+For $\ln n=40$, $160$, $640$ and $2560$ the shape~\eqref{eq:u} gives $6.67$, $10.08$, $11.66$ and $12.25$, and the sine gives $7.10$, $11.09$, $12.68$ and $13.09$. The first list should tend to $12.55$. For the sine the limit is $\pi^2+(\kappa/S^2)\int_0^12\sin^2(\pi y)\,y^{-2}dy=13.16$. Both approach their limits from below, and the shape~\eqref{eq:u} is better at each of the four sizes. The step in $t$ was $0.05$. With half of it the values at $\ln n=40$ and $160$ change by at most $1$ percent. Real ranks make the error too small, because an actual state has whole numbers of coefficients also near the largest ones. For squeezed light, where we also used actual states, the difference is $12$ percent at $\ln n=28$ and $3$ percent at $\ln n=111$. For comparison, $58$ shared ebits have $\ln n=40$. At this size the leading term is almost twice the computed error.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/num.tex}
+
+\medskip
+\input{figs/energy.tex}
+\caption{Top: $2\ln^2n\,(1-F)/S^2$ for the target with $T(c)=\min(1,1/c^2)$. Circles: the shape~\eqref{eq:u} with $\nu=0.787$. Squares: the sine. Dashed lines: $j_\nu^2=12.55$ and, for the sine, its limit $13.16$. Dotted line: $\pi^2$. Bottom: the estimate $\frac12E(\ln n)$ of the smallest error for targets with the tails $T(t)=e^{-t}$ (solid), $\min(1,t^{-3})$ (dashed), $\min(1,t^{-2})$ (dash-dotted) and $\min(1,t^{-3/2})$ (dotted), where $S=1$, $\frac32$, $2$ and $3$. Thin line: $\frac12T(\ln n)$ for the last tail, which is the leading term in Corollary~\ref{cor:main}(c).}
+\label{fig:num}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/squeezed.tex}
+\caption{Shared ebits $(\ln n)/\ln2$ needed for squeezed light as target, from the leading term in Corollary~\ref{cor:main}(a) and~\eqref{eq:S}, against the mean number of photons per mode. The error $1-F^*$ is $0.1$ (dotted), $0.01$ (solid) and $0.001$ (dashed).}
+\label{fig:squeezed}
+\end{figure}
+
+\emph{Four tails.} The bottom of Figure~\ref{fig:num} compares four tails through $\frac12E(\ln n)$. In case (c) the leading term $\frac12T(\ln n)$ is reached late when $a$ is close to $2$. For $a=\frac32$ the kinetic energy $\pi^2S^2/\ln^2n$ of a free particle is larger than $T(\ln n)$ until $\ln n$ is about $7900$. At $\ln n=1000$ the energy $E(\ln n)$ is $2.2$ times that of a free particle and $6.1$ times $T(\ln n)$. So in this range one should compare with $\frac12E(\ln n)$ and not with the leading term.
+
+\emph{Squeezed light.} The leading order says how much entanglement has to be shared, namely
+\[
+\ln n\approx\frac{\pi S}{\sqrt{2(1-F^*)}} .
+\]
+For an error of $0.01$ this is $22.2$ times the entropy of the target. With one photon per mode the target has $2$ ebits, and the leading order asks for about $44$ shared ebits (Figure~\ref{fig:squeezed}). The infinite rank of the target plays no role in this order. An experiment that cuts the target at some photon number changes the estimate only through $S$.
+
+The cost at small sizes is lower. To see this we use actual states, so that every number below is an upper bound for the smallest error. For a fixed order of the products $p_i\mu_j$ the overlap is a quadratic form in the numbers $\sqrt{p_i}$. Starting from a sine we repeat two steps: order the products, then apply the form to $\sqrt p$ and sort. This need not reach the maximum in Theorem~\ref{thm:exact}. For $n>2^{16}$ we take $p$ constant on blocks of ranks, $64$ blocks for each factor $2$, so that the products come in groups of equal numbers. For one photon per mode the error found is $0.088$ at $5$ shared ebits, $0.046$ at $10$, $0.020$ at $20$ and $0.0073$ at $40$, where the leading term is $0.79$, $0.20$, $0.049$ and $0.0123$ (Figure~\ref{fig:light}). So the error $0.02$ is reached with $20$ shared ebits, while the leading term asks for $31$.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/light.tex}
+\caption{$2\ln^2n\,(1-F)/S^2$ for squeezed light with one photon per mode, against the number of shared ebits $(\ln n)/\ln2$. Circles: the best states found by the iteration. Squares: states with the shape of a sine with two free parameters for the ends, constant on $256$ blocks of ranks for each factor $2$. All points belong to actual states. Dashed line: the limit $\pi^2$ from Corollary~\ref{cor:main}(a).}
+\label{fig:light}
+\end{figure}
+
+Two small programs concern the counting. The program \texttt{count\_check.py} counts the words $w$ with $C(w)\le L$ and divides by the bound~\eqref{eq:count}. Figure~\ref{fig:count} shows the ratio for five targets with two to four letters and $L\le8$. It stays below $0.39$, and the random targets of the program give at most $0.29$. The program \texttt{nested.py} finds the best tree for $\mu=(\frac35,\frac25)$ and every $n\le40$ with the recursion of Section~\ref{sec:finite}. Figure~\ref{fig:nested} draws these trees. The tree for $n$ contains the one for $n-1$ except at $n=31$, and every word of every earlier tree lies in the tree for $n=40$.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/count.tex}
+\caption{The number of words $w$ with $C(w)\le L$ divided by $2(1+1/c_1)e^L$, the bound~\eqref{eq:count}, for the targets $(\frac12,\frac12)$ (thick), $(\frac9{10},\frac1{10})$ (thick dashed), $(\frac7{10},\frac15,\frac1{10})$ (thick dotted), $(\frac9{10},\frac1{20},\frac1{20})$ (dash-dotted) and $(\frac25,\frac3{10},\frac15,\frac1{10})$ (thin dashed). The bound is the value $1$, above the scale.}
+\label{fig:count}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/nested.tex}
+\caption{The best trees for $\mu=(\frac35,\frac25)$ and $n=2,\dots,40$, one row for each $n$. A cell is black if the word is in the tree for that $n$. The words are ordered by length and then alphabetically. The arrow marks $n=31$, where the tree for $n-1$ is not contained in the tree for $n$.}
+\label{fig:nested}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item What replaces the Schr\"odinger operator when $u^{4/3}T(u)$ does not tend to $0$ and $T$ is not regularly varying? The proof of Theorem~\ref{thm:cont}(ii) lowers the test function after a large letter at a cost that is negligible only under this hypothesis. Without it the function before the letter and the function after it have to be chosen together. One expects a limit problem for a function of the position and of the last large letters.
+\item Does the shift $b(n)$ in~\eqref{eq:shift} converge for every target of finite rank? The computation above suggests that $\ell_0$ is the main part of the limit. If all sizes $c_j$ are multiples of one number, the walk moves on a lattice, and $b(n)$ may oscillate in $\ln n$. The proof of Theorem~\ref{thm:finite} compares with a differential equation and loses a bounded amount at both ends, where $z$ is not small.
+\item Is the error in the lower bound of~\eqref{eq:walk} also of the order $\sqrt\Lambda$ for targets of infinite rank? The term $C/\ln(1/\Lambda)$ comes from the average over the heights at which the function is cut in Lemma~\ref{lem:height}. The proof of Theorem~\ref{thm:finite} avoids the cut, but it needs that all letters have bounded size.
+\item What does the best tree look like? The proof of Theorem~\ref{thm:exact} shows only that each vertex uses the first letters allowed. With the recursion we computed it for two letters. For $\mu=(\frac35,\frac25)$ and $n=800$ it contains all words of size below $6.7$ that do not begin with $1$, and no word of size above $7.7$, while $\ln n=6.68$. Does it always differ from a set $\{C(w)\le L'\}$ only in words whose size is within a bounded distance of $L'$? The best trees are not nested. For the same $\mu$ the step from $30$ to $31$ vertices takes out the word $22212$ and puts in $211111$ and $211112$. Figure~\ref{fig:nested} shows the trees for $n\le40$.
+\item Is there one sequence of shared states, one for each $n$, that attains the constant in (b) for several targets? For targets of finite rank one sequence is best for all of them~\cite{Sh26b}. The best tree depends on the target, and the shape~\eqref{eq:u} depends on $\kappa/S^2$, so one would first have to show that the best shape is unique in the limit.
+\item What happens for a target shared by three or more parties? There is no Schmidt decomposition, so the formula~\eqref{eq:pairs} is missing, and with it the tree.
+\end{enumerate}
+
+\section*{Code and data availability}
+The programs behind the figures and numbers, and their output, are at
+\begin{center}\small
+\url{https://github.com/yspennstate/embezzlement-eigenvalue-on-a-tree}.
+\end{center}
+A public description of Math Brain, the shared memory of claims and proofs used in this work~\cite{MathBrainRepo}, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with AI agents, Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex (OpenAI) agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+Y.~Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+Y.~Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
+
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}\par
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. Claude Opus 5.6 (Anthropic) proposed the statements and wrote the proofs, the programs and the text. The argument rests on results of other authors: the state of van Dam and Hayden~\cite{vDH03}, the formula of Vidal, Jonathan and Nielsen~\cite{VJN00} for the best overlap, and the bounds of Leung, Toner and Watrous~\cite{LTW13} and of Leung and Wang~\cite{LW14}. The author directed the work. Instances of Claude Sonnet 5.6 that had not written the paper read the proofs before release. There has been no independent review by a mathematician. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{vDH03} W.~van Dam and P.~Hayden, Universal entanglement transformations without communication, \emph{Phys. Rev. A} \textbf{67} (2003), 060302. arXiv:quant-ph/0201041.
+\bibitem{Sh26a} Y.~Shmalo, The best fidelity of entanglement embezzlement, preprint, 2026. \url{https://github.com/yspennstate/best-fidelity-of-entanglement-embezzlement}
+\bibitem{Sh26b} Y.~Shmalo, Classical communication does not help embezzlement, preprint, 2026. \url{https://github.com/yspennstate/classical-communication-does-not-help-embezzlement}
+\bibitem{LTW13} D.~Leung, B.~Toner and J.~Watrous, Coherent state exchange in multi-prover quantum interactive proof systems, \emph{Chicago J. Theoret. Comput. Sci.} (2013), article 11. arXiv:0804.4118.
+\bibitem{LW14} D.~Leung and B.~Wang, Characteristics of universal embezzling families, \emph{Phys. Rev. A} \textbf{90} (2014), 042331.
+\bibitem{ZTG24} E.~Zanoni, T.~Theurer and G.~Gour, Complete characterization of entanglement embezzlement, \emph{Quantum} \textbf{8} (2024), 1368. arXiv:2303.17749.
+\bibitem{ZLC26} S.-X.~Zhang, S.~Liu and Y.-Q.~Chen, Entanglement embezzlement from diffusive hydrodynamics, preprint, 2026. arXiv:2609.26362.
+\bibitem{Sie26} P.~Sierant, Exact quantification of nonlocal magic, preprint, 2026. arXiv:2608.28563.
+\bibitem{LSWW24} L.~van Luijk, A.~Stottmeister, R.~F.~Werner and H.~Wilming, Relativistic quantum fields are universal entanglement embezzlers, \emph{Phys. Rev. Lett.} \textbf{133} (2024), 261602. arXiv:2401.07292.
+\bibitem{LSWW24b} L.~van Luijk, A.~Stottmeister, R.~F.~Werner and H.~Wilming, Embezzlement of entanglement, quantum fields, and the classification of von Neumann algebras, preprint, 2024. arXiv:2401.07299.
+\bibitem{KLSW25} A.~Kera, L.~van Luijk, A.~Stottmeister and H.~Wilming, Gaussian fermionic embezzlement of entanglement, preprint, 2025. arXiv:2509.15749.
+\bibitem{Liu25} L.~Liu, Embezzlement as a ``self-test'' for infinite copies of entangled states, preprint, 2025. arXiv:2509.05036.
+\bibitem{VJN00} G.~Vidal, D.~Jonathan and M.~A.~Nielsen, Approximate transformations and robust manipulation of bipartite pure-state entanglement, \emph{Phys. Rev. A} \textbf{62} (2000), 012304.
+\bibitem{GC24} I.~George and E.~Chitambar, Revisiting pure state transformations with zero communication, \emph{Phys. Rev. A} \textbf{109} (2024), 062418. arXiv:2301.04735.
+\bibitem{PKL99} I.~Peschel, M.~Kaulke and \"O.~Legeza, Density-matrix spectra for integrable models, \emph{Ann. Phys. (Leipzig)} \textbf{8} (1999), 153--164. arXiv:cond-mat/9810174.
+\bibitem{BL76} H.~J.~Brascamp and E.~H.~Lieb, On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation, \emph{J. Funct. Anal.} \textbf{22} (1976), 366--389.
+\bibitem{BLM13} S.~Boucheron, G.~Lugosi and P.~Massart, \emph{Concentration Inequalities: A Nonasymptotic Theory of Independence}, Oxford University Press, 2013.
+\bibitem{Dur19} R.~Durrett, \emph{Probability: Theory and Examples}, 5th ed., Cambridge University Press, 2019.
+\bibitem{HLP52} G.~H.~Hardy, J.~E.~Littlewood and G.~P\'olya, \emph{Inequalities}, 2nd ed., Cambridge University Press, 1952.
+\bibitem{Wat44} G.~N.~Watson, \emph{A Treatise on the Theory of Bessel Functions}, 2nd ed., Cambridge University Press, 1944.
+\bibitem{BGT87} N.~H.~Bingham, C.~M.~Goldie and J.~L.~Teugels, \emph{Regular Variation}, Cambridge University Press, 1987.
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.295\linewidth}>{\raggedright\arraybackslash}p{0.095\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}}
+\toprule
+Symbol & Meaning & Section & Defined & Used in\\
+\midrule
+\endhead
+$\xi$, $n$, $L$ & shared state, the bound on its Schmidt rank, $\ln n$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:F]{(\ref*{eq:F})} & all\\
+$\varphi$, $\mu_j$, $c_j$ & target, its squared Schmidt coefficients, the size $-\ln\mu_j$ of the letter $j$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:c]{p.~\pageref*{def:c}} & all\\
+$F$, $F^*$ & overlap for the shared state $\xi$, best over $\xi$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:F]{(\ref*{eq:F})} & \S\ref*{sec:intro}, \S\ref*{sec:exact}, \S\ref*{sec:bounds}, \S\ref*{sec:num}\\
+$p_i$ & squared Schmidt coefficients of $\xi$ in decreasing order & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:p0]{p.~\pageref*{def:p0}} & \S\ref*{sec:intro}, \S\ref*{sec:exact}, \S\ref*{sec:num}\\
+$w$, $\Ann$, $\mu(w)$, $C(w)$ & word, empty word, product of the weights, sum of the sizes & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:w]{p.~\pageref*{def:w}} & \S\ref*{sec:intro}, \S\ref*{sec:exact}, \S\ref*{sec:walk}, \S\ref*{sec:bounds}, \S\ref*{sec:upper}\\
+$W$, $a(w)$, $Q_W$ & admissible set of words, function on it, the form for the overlap & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:Q]{(\ref*{eq:Q})} & \S\ref*{sec:intro}, \S\ref*{sec:exact}, \S\ref*{sec:bounds}\\
+$T(u)$, $S$ & weight of the letters of size at least $u$, entropy of the target & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:T]{(\ref*{eq:T})} & all\\
+$\Lambda(L)$ & lowest eigenvalue of the walk killed at $L$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:rec]{(\ref*{eq:rec})} & \S\ref*{sec:intro}, \S\ref*{sec:walk}, \S\ref*{sec:bounds}, \S\ref*{sec:lower}, \S\ref*{sec:upper}, \S\ref*{sec:jumps}, \S\ref*{sec:num}\\
+$E(L)$ & lowest eigenvalue on $(0,L)$ with the potential $T$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:H]{(\ref*{eq:H})} & \S\ref*{sec:intro}, \S\ref*{sec:state}, \S\ref*{sec:lower}, \S\ref*{sec:upper}, \S\ref*{sec:jumps}, \S\ref*{sec:num}\\
+$\kappa$, $\nu$, $j_\nu$ & limit of $u^2T(u)$, order, first zero of $J_\nu$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[cor:main]{Cor.~\ref*{cor:main}} & \S\ref*{sec:intro}, \S\ref*{sec:state}, \S\ref*{sec:num}\\
+$a$ (a number), $Z$ & minus the index of variation of $T$ in case (c), normalising constant in the example & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[cor:main]{Cor.~\ref*{cor:main}} & \S\ref*{sec:intro}, \S\ref*{sec:upper}, \S\ref*{sec:num}\\
+$N$ & mean number of photons per mode & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:N]{p.~\pageref*{def:N}} & \S\ref*{sec:intro}\\
+$g(x)$ in \eqref{eq:u} & best amplitude on the scale $x=\ln i/\ln n$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:u]{(\ref*{eq:u})} & \S\ref*{sec:intro}, \S\ref*{sec:num}\\
+$q_r$, $p_r$ & products $p_i\mu_j$ in decreasing order, the $r$th coefficient of $\xi$ & \hyperref[sec:exact]{\S\ref*{sec:exact}} & \hyperref[def:p]{p.~\pageref*{def:p}} & \S\ref*{sec:exact}\\
+$i(r)$, $j(r)$ & the $r$-th largest product is $p_{i(r)}\mu_{j(r)}$ & \hyperref[sec:exact]{\S\ref*{sec:exact}} & \hyperref[def:ir]{p.~\pageref*{def:ir}} & \S\ref*{sec:exact}\\
+$f(w)$ & the function $a(w)$ divided by $\sqrt{\mu(w)}$ & \hyperref[sec:exact]{\S\ref*{sec:exact}} & \hyperref[def:f]{p.~\pageref*{def:f}} & \S\ref*{sec:exact}, \S\ref*{sec:bounds}\\
+$h$, $\mathcal E(h)$, $\|h\|$, $j_l$, $h_l$ & function of words, its energy, its norm, random letters, the value of $h$ on $j_1\cdots j_l$ & \hyperref[sec:walk]{\S\ref*{sec:walk}} & \hyperref[eq:energy]{(\ref*{eq:energy})} & \S\ref*{sec:walk}, \S\ref*{sec:bounds}, \S\ref*{sec:upper}\\
+$\mathcal W_L$ & words with $C(w)\le L$ & \hyperref[sec:walk]{\S\ref*{sec:walk}} & \hyperref[def:WL]{p.~\pageref*{def:WL}} & \S\ref*{sec:walk}, \S\ref*{sec:bounds}, \S\ref*{sec:upper}, \S\ref*{sec:jumps}\\
+$H$, $e$, $g_e$, $\delta_\Ann$ & matrix of $\mathcal E$ on $\mathcal W_L$, spectral parameter, solution of \eqref{eq:rec}, unit vector at the empty word & \hyperref[sec:walk]{\S\ref*{sec:walk}} & \hyperref[def:H]{p.~\pageref*{def:H}} & \S\ref*{sec:walk}, \S\ref*{sec:bounds}, \S\ref*{sec:finite}, \S\ref*{sec:jumps}\\
+$\varepsilon$ & number between $0$ and $1$ that is chosen in each proof & \hyperref[sec:walk]{\S\ref*{sec:walk}} & \hyperref[lem:root]{Lem.~\ref*{lem:root}} & \S\ref*{sec:walk}, \S\ref*{sec:lower}, \S\ref*{sec:jumps}\\
+$\rho$, $d_i$ & added length, bounds for the continued solution & \hyperref[sec:walk]{\S\ref*{sec:walk}} & \hyperref[lem:longer]{Lem.~\ref*{lem:longer}} & \S\ref*{sec:walk}\\
+$K$, $C_1$, $r$, $m_*$, $\delta$, $q$ & number of copies of $W$, constant, added length, least mass of a piece, relative loss, energy divided by mass & \hyperref[sec:bounds]{\S\ref*{sec:bounds}} & \hyperref[lem:height]{Lem.~\ref*{lem:height}} & \S\ref*{sec:bounds}\\
+$\mathcal W_{L-\rho}$ & words with $C(w)\le L-\rho$, for the upper bound & \hyperref[sec:bounds]{\S\ref*{sec:bounds}} & \hyperref[def:Wrho]{p.~\pageref*{def:Wrho}} & \S\ref*{sec:bounds}\\
+$M_i$, $R$, $\theta$, $h_i$ & heights $e^{\theta+iR}$, part of $h$ between two of them & \hyperref[sec:bounds]{\S\ref*{sec:bounds}} & \hyperref[def:M]{p.~\pageref*{def:M}} & \S\ref*{sec:bounds}\\
+$B$, $b$, $h_B$ & connected piece, its shortest word, the function on it & \hyperref[sec:bounds]{\S\ref*{sec:bounds}} & \hyperref[def:B]{p.~\pageref*{def:B}} & \S\ref*{sec:bounds}\\
+$X$, $g_X$, $\hat g_e(n)$, $n_j$ & set of words with all prefixes, corner entry of the inverse matrix, its largest value for at most $n$ words, number of words after the letter $j$ & \hyperref[sec:finite]{\S\ref*{sec:finite}} & \hyperref[def:Ge]{p.~\pageref*{def:Ge}} & \S\ref*{sec:finite}\\
+$c_*$, $\Sigma_2$, $C_2$, $z_1$ & largest size, $\sum_j\mu_jc_j^2$, large number, small number & \hyperref[sec:finite]{\S\ref*{sec:finite}} & \hyperref[def:cst]{p.~\pageref*{def:cst}} & \S\ref*{sec:finite}\\
+$z(t)$, $P$, $t_0$, $t_1$, $\zeta$ & solution of the differential equation, $z^2+2e$, time from which $g\ge1-z_1$, time at which $z=z_1$, relative size of the correction & \hyperref[sec:finite]{\S\ref*{sec:finite}} & \hyperref[eq:ode]{(\ref*{eq:ode})} & \S\ref*{sec:finite}\\
+$z_{(j)}$, $\bar z$, $x_j$, $y_j$ & $z(\ln n_j)$, $z(\ln x)$, $\mu_jn$, relative deviation of $n_j$ from $x_j$ & \hyperref[sec:finite]{\S\ref*{sec:finite}} & \hyperref[lem:split]{Lem.~\ref*{lem:split}} & \S\ref*{sec:finite}\\
+$\psi$, $\lambda$, $\bar\psi$ & ground state, its eigenvalue, its maximum & \hyperref[sec:state]{\S\ref*{sec:state}} & \hyperref[def:psi]{p.~\pageref*{def:psi}} & \S\ref*{sec:state}, \S\ref*{sec:lower}, \S\ref*{sec:upper}\\
+$V$, $Y$, $x_*$, $Q$ & potential, length of the interval, place of the maximum, $S^2\psi'^2+(\lambda-V)\psi^2$ & \hyperref[sec:state]{\S\ref*{sec:state}} & \hyperref[lem:gs]{Lem.~\ref*{lem:gs}} & \S\ref*{sec:state}, \S\ref*{sec:lower}, \S\ref*{sec:upper}\\
+$\ell$, $\eta$ & length $S/\sqrt{E(L)}$, small number & \hyperref[sec:state]{\S\ref*{sec:state}} & \hyperref[eq:ell]{(\ref*{eq:ell})} & \S\ref*{sec:state}, \S\ref*{sec:upper}\\
+$\alpha$ & the value $\psi(\rho)$ that is subtracted from $\psi$ & \hyperref[sec:state]{\S\ref*{sec:state}} & \hyperref[def:alpha]{p.~\pageref*{def:alpha}} & \S\ref*{sec:state}\\
+$A$, $S_A$, $\tau$, $\sigma$, $s$ & bound on the size, entropy of the letters below it, $T(A)$, factor in the test function, $s^2=\sigma S_A$ & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[def:SA]{p.~\pageref*{def:SA}} & \S\ref*{sec:lower}\\
+$G$, $D$, $N(t)$ & $\psi'/\psi$, bound on it, $G(x'+t)^2+\lambda/s^2$ & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[eq:Gsmall]{(\ref*{eq:Gsmall})} & \S\ref*{sec:state}, \S\ref*{sec:lower}\\
+$P$, $x_0$ & the function $-G$, a point at which it is large & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[def:x0]{p.~\pageref*{def:x0}} & \S\ref*{sec:lower}\\
+$\beta$, $s_l$, $c'$ & threshold for large letters, sum of the other sizes, truncated size & \hyperref[sec:upper]{\S\ref*{sec:upper}} & \hyperref[def:large]{p.~\pageref*{def:large}} & \S\ref*{sec:upper}\\
+$\Gamma$, $L'$, $\chi_m$, $C_0$ & bound on $Y/\ell$, $L-3\eta\ell$, partition of unity, constant & \hyperref[sec:upper]{\S\ref*{sec:upper}} & \hyperref[eq:lamup]{(\ref*{eq:lamup})} & \S\ref*{sec:upper}\\
+$\Delta$, $\theta_l$, $I_l$, $x_l$, $K$ & number of steps for lowering $h$, factor for this, indicator of a typical path, $lS$, total number of steps & \hyperref[sec:upper]{\S\ref*{sec:upper}} & \hyperref[def:De]{p.~\pageref*{def:De}} & \S\ref*{sec:intro}, \S\ref*{sec:upper}\\
+$\delta$, $\theta(x)$, $J_l$, $\gamma$ & width of the edge zone, cut-off function, sum of the large sizes, slowly growing number, in the proof of (c) & \hyperref[sec:upper]{\S\ref*{sec:upper}} & \hyperref[def:edge]{p.~\pageref*{def:edge}} & \S\ref*{sec:upper}\\
+$\omega$, $k$, $g_m$, $e_k(\omega)$ & weight of the large letters, number that leads beyond the edge, test function, bound for $\Lambda$ & \hyperref[sec:jumps]{\S\ref*{sec:jumps}} & \hyperref[def:ek]{p.~\pageref*{def:ek}} & \S\ref*{sec:intro}, \S\ref*{sec:upper}, \S\ref*{sec:jumps}\\
+$t_i$ & distance $1-g_{k-i}$ of the number $g_{k-i}$ from one & \hyperref[sec:jumps]{\S\ref*{sec:jumps}} & \hyperref[eq:t]{(\ref*{eq:t})} & \S\ref*{sec:jumps}\\
+$\Omega$, $L_i$, $\omega_i$, $M_i$, $u_i$ & constant, places, weights, numbers and sizes of the letters in the example for (iii) & \hyperref[sec:jumps]{\S\ref*{sec:jumps}} & \hyperref[def:Om]{p.~\pageref*{def:Om}} & \S\ref*{sec:jumps}\\
+$b(n)$ & shift of $\ln n$ in the error for finite rank & \hyperref[sec:num]{\S\ref*{sec:num}} & \hyperref[eq:shift]{(\ref*{eq:shift})} & \S\ref*{sec:num}, \S\ref*{sec:open}\\
+$\ell_0$ & $S(1+\sqrt{\mu_1})/(1-\sqrt{\mu_1})$, the part of the shift that comes from the root & \hyperref[sec:num]{\S\ref*{sec:num}} & \hyperref[def:ell0]{p.~\pageref*{def:ell0}} & \S\ref*{sec:num}, \S\ref*{sec:open}\\
+$m(t)$ & density of the weight of a state at the level $t=-\ln p$ & \hyperref[sec:num]{\S\ref*{sec:num}} & \hyperref[def:m]{p.~\pageref*{def:m}} & \S\ref*{sec:num}\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\end{document}

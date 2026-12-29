@@ -1,0 +1,35 @@
+ebits 1 1-F 0.21343 scaled 0.1067
+ebits 2 1-F 0.16439 scaled 0.3288
+ebits 3 1-F 0.12800 scaled 0.5760
+ebits 4 1-F 0.10522 scaled 0.8417
+ebits 5 1-F 0.08836 scaled 1.1045
+ebits 6 1-F 0.07556 scaled 1.3600
+ebits 7 1-F 0.06555 scaled 1.6059
+ebits 8 1-F 0.05755 scaled 1.8417
+ebits 9 1-F 0.05103 scaled 2.0668
+ebits 10 1-F 0.04563 scaled 2.2816
+ebits 11 1-F 0.04110 scaled 2.4863
+ebits 12 1-F 0.03724 scaled 2.6815
+ebits 13 1-F 0.03394 scaled 2.8676
+ebits 14 1-F 0.03107 scaled 3.0451
+ebits 15 1-F 0.02857 scaled 3.2145
+ebits 16 1-F 0.02638 scaled 3.3762
+blocks: ebits 16 scaled 3.6483 3.6464 3.6463 a 26.00 b 1.12
+blocks: ebits 40 scaled 6.1571 6.1403 6.1391 a 10.50 b 0.75
+blocks: ebits 80 scaled 7.7149 7.6538 7.6494 a 9.50 b 0.75
+blocks: ebits 160 scaled 8.8983 8.6670 8.6517 a 9.00 b 0.62
+blocks: ebits 320 scaled 10.0121 9.2940 9.2342 a 9.00 b 0.62
+blocks: ebits 640 scaled 11.3040 9.7931 a 10.00 b 0.50
+improve: ebits 10 per 64 1-F 0.045626 scaled 2.2813
+improve: ebits 16 per 16 1-F 0.026390 scaled 3.3779
+improve: ebits 16 per 64 1-F 0.026375 scaled 3.3760
+improve: ebits 20 per 64 1-F 0.019777 scaled 3.9555
+improve: ebits 40 per 64 1-F 0.007259 scaled 5.8069
+density: ebits 10 scaled 2.1122 a 155.50 b 0.38 ln n 6.898
+density: ebits 16 scaled 2.9895 a 97.50 b 0.12 ln n 11.059
+density: ebits 20 scaled 3.5372 a 98.00 b 0.12 ln n 13.836
+density: ebits 40 scaled 5.4195 a 21.25 b 0.12 ln n 27.711
+density: ebits 80 scaled 7.1791 a 15.25 b 0.12 ln n 55.443
+density: ebits 160 scaled 8.3564 a 12.62 b 0.12 ln n 110.898
+density: ebits 320 scaled 9.0165 a 11.12 b 0.12 ln n 221.804
+density: ebits 640 scaled 9.3841 a 10.50 b 0.25 ln n 443.611
