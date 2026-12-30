@@ -24,13 +24,13 @@
 \subjclass[2020]{Primary 81P40; Secondary 05C50, 60J10, 81Q10, 94A17}
 \keywords{Embezzlement of entanglement, Schmidt rank, eigenvalues of trees, killed random walk, inverse-square potential, Bessel zeros}
 
-\date{December 29, 2026}
+\date{December 30, 2026}
 
 \begin{document}
 \pagestyle{plain}
 
 \begin{abstract}
-A shared entangled state can be used to create a second entangled state while it is itself returned almost unchanged. For every target we give an exact formula for the smallest error with a shared state of Schmidt rank $n$. It is an eigenvalue problem on trees with $n$ vertices. For large $n$ the tree becomes a random walk that is killed at $\ln n$, and the error is asymptotic to the lowest eigenvalue of this walk. For a target of finite rank with entropy $S$ the error is $\pi^2S^2/(2(\ln n+O(1))^2)$. For infinite rank and finite $S$ we compare it with the ground state energy $E$ of a Schr\"odinger operator on $(0,\ln n)$, whose potential is the weight of the small Schmidt coefficients. The error is at least $E/2$ to leading order, with equality for light tails, and it can be much larger for heavier ones. In a critical case $\pi^2$ is replaced by $j_\nu^2$, where $j_\nu$ is a zero of a Bessel function.
+A shared entangled state can be used to create a second entangled state while it is itself returned almost unchanged. For every target we give an exact formula for the smallest error with a shared state of Schmidt rank $n$. It is an eigenvalue problem on trees with $n$ vertices. For large $n$ the tree becomes a random walk that is killed at $\ln n$, and the error is asymptotic to the lowest eigenvalue of this walk. For a target of finite rank with entropy $S$ the error is $\pi^2S^2/(2(\ln n+O(1))^2)$, in agreement with a theorem of Y.~Wang. For infinite rank and finite $S$ we compare it with the ground state energy $E$ of a Schr\"odinger operator on $(0,\ln n)$, whose potential is the weight of the small Schmidt coefficients. The error is at least $E/2$ to leading order, with equality for light tails, and it can be much larger for heavier ones. In a critical case $\pi^2$ is replaced by $j_\nu^2$, where $j_\nu$ is a zero of a Bessel function.
 \end{abstract}
 
 \maketitle
@@ -44,7 +44,7 @@ F(\xi)=\max_{U,V}\bigl|\langle\xi\otimes\varphi,(U\otimes V)\,\xi\otimes\ket{11}
 \end{equation}
 where $U$, $V$ are unitaries of Alice and of Bob and $\xi$ runs over the states of Schmidt rank at most $n$. What is $F^*(n)$?
 
-For a maximally entangled target the answer is known for every $n$~\cite{Sh26a}. For a target of finite rank with entropy $S=-\sum_j\mu_j\ln\mu_j$ the leading order is known~\cite{Sh26b},
+For a maximally entangled target the problem was reduced to an eigenvalue problem for every $n$ by Y.~Wang~\cite[Theorem~120]{Wang26}, see also~\cite{Sh26a}. For a target of finite rank with entropy $S=-\sum_j\mu_j\ln\mu_j$ the leading order was found by Wang~\cite[Theorem~122]{Wang26}, with a remainder of order $1/\ln^3n$, see also~\cite{Sh26b},
 \begin{equation}\label{eq:finite}
 1-F^*(n)=(1+o(1))\,\frac{\pi^2S^2}{2\ln^2n}.
 \end{equation}
@@ -97,7 +97,7 @@ For every target $1-F^*(n)\sim\Lambda(\ln n)$ as $n\to\infty$. More precisely, t
 Here $\sim$ means that the ratio tends to $1$. In words: the best shared state for a large rank is the ground state of a random walk that must not travel farther than $\ln n$.
 
 \subsection*{Finite rank: a bounded shift}
-For targets of finite rank we can say more.
+For targets of finite rank we can say more. The next statement is contained in~\cite[Theorem~122]{Wang26}; we derive it from the tree.
 
 \begin{thm}\label{thm:finite}
 Let the target have finite rank and entropy $S$. There is a constant $C$ that depends only on the target such that for all large $n$
@@ -905,12 +905,13 @@ Y.~Shmalo holds equity in Convex Nexus Capital and has a management role there. 
 \begingroup\large
 \section*{Declaration of generative AI and AI-assisted technologies}\par
 \endgroup
-This paper is part of a broader research project on AI proving mathematical problems. Claude Opus 5.6 (Anthropic) proposed the statements and wrote the proofs, the programs and the text. The argument rests on results of other authors: the state of van Dam and Hayden~\cite{vDH03}, the formula of Vidal, Jonathan and Nielsen~\cite{VJN00} for the best overlap, and the bounds of Leung, Toner and Watrous~\cite{LTW13} and of Leung and Wang~\cite{LW14}. The author directed the work. Instances of Claude Sonnet 5.6 that had not written the paper read the proofs before release. There has been no independent review by a mathematician. The author takes full responsibility for the content of the paper.
+This paper is part of a broader research project on AI proving mathematical problems. Claude Opus 5.6 (Anthropic) proposed the statements and wrote the proofs, the programs and the text. The argument rests on results of other authors: the state of van Dam and Hayden~\cite{vDH03}, the formula of Vidal, Jonathan and Nielsen~\cite{VJN00} for the best overlap, and the bounds of Leung, Toner and Watrous~\cite{LTW13} and of Leung and Wang~\cite{LW14}. Theorem~\ref{thm:finite}, and the case of a maximally entangled target in Theorem~\ref{thm:exact}, are due to Y.~Wang~\cite{Wang26}. The author directed the work. Instances of Claude Sonnet 5.6 that had not written the paper read the proofs before release. There has been no independent review by a mathematician. The author takes full responsibility for the content of the paper.
 
 \begin{thebibliography}{99}
 \bibitem{vDH03} W.~van Dam and P.~Hayden, Universal entanglement transformations without communication, \emph{Phys. Rev. A} \textbf{67} (2003), 060302. arXiv:quant-ph/0201041.
 \bibitem{Sh26a} Y.~Shmalo, The best fidelity of entanglement embezzlement, preprint, 2026. \url{https://github.com/yspennstate/best-fidelity-of-entanglement-embezzlement}
 \bibitem{Sh26b} Y.~Shmalo, Classical communication does not help embezzlement, preprint, 2026. \url{https://github.com/yspennstate/classical-communication-does-not-help-embezzlement}
+\bibitem{Wang26} Y.~Wang, \emph{Shared entanglement in quantum networks: communication, secrecy, conversion, and borrowing}, Zenodo, 21 December 2026. \url{https://doi.org/10.5281/zenodo.25471464}
 \bibitem{LTW13} D.~Leung, B.~Toner and J.~Watrous, Coherent state exchange in multi-prover quantum interactive proof systems, \emph{Chicago J. Theoret. Comput. Sci.} (2013), article 11. arXiv:0804.4118.
 \bibitem{LW14} D.~Leung and B.~Wang, Characteristics of universal embezzling families, \emph{Phys. Rev. A} \textbf{90} (2014), 042331.
 \bibitem{ZTG24} E.~Zanoni, T.~Theurer and G.~Gour, Complete characterization of entanglement embezzlement, \emph{Quantum} \textbf{8} (2024), 1368. arXiv:2303.17749.

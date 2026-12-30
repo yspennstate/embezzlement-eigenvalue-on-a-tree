@@ -2,7 +2,11 @@
 
 Yitzchak Shmalo
 
-A shared entangled state can be used to create a second entangled state while it is itself returned almost unchanged. For every target we give an exact formula for the smallest error with a shared state of Schmidt rank n. It is an eigenvalue problem on trees with n vertices. For large n the tree becomes a random walk that is killed at ln n, and the error is asymptotic to the lowest eigenvalue of this walk. For a target of finite rank with entropy S the error is pi^2 S^2/(2(ln n + O(1))^2). For infinite rank and finite S we compare it with the ground state energy E of a Schrodinger operator on (0, ln n), whose potential is the weight of the small Schmidt coefficients. The error is at least E/2 to leading order, with equality for light tails, and it can be much larger for heavier ones. In a critical case pi^2 is replaced by j_nu^2, where j_nu is a zero of a Bessel function.
+A shared entangled state can be used to create a second entangled state while it is itself returned almost unchanged. For every target we give an exact formula for the smallest error with a shared state of Schmidt rank n. It is an eigenvalue problem on trees with n vertices. For large n the tree becomes a random walk that is killed at ln n, and the error is asymptotic to the lowest eigenvalue of this walk. For a target of finite rank with entropy S the error is pi^2 S^2/(2(ln n + O(1))^2), in agreement with a theorem of Y. Wang. For infinite rank and finite S we compare it with the ground state energy E of a Schrodinger operator on (0, ln n), whose potential is the weight of the small Schmidt coefficients. The error is at least E/2 to leading order, with equality for light tails, and it can be much larger for heavier ones. In a critical case pi^2 is replaced by j_nu^2, where j_nu is a zero of a Bessel function.
+
+## Prior work
+
+Yian Wang, Shared entanglement in quantum networks, Zenodo, 21 December 2026, https://doi.org/10.5281/zenodo.25471464 (Theorems 120 and 122), has the eigenvalue form for maximally entangled targets and the error for targets of finite rank.
 
 ## Files
 
